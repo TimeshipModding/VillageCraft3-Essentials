@@ -113,6 +113,43 @@ public class ModCurrencyToolsEvents {
     }
 
     @SubscribeEvent
+    public static void onPlayerRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        if (ModList.get().isLoaded("luckperms")) {
+            ItemStack stack = event.getItemStack();
+
+            if (event.getSide() == LogicalSide.CLIENT) {
+                return;
+            }
+
+            if (stack.getItem() instanceof ArmorItem || !(stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS))) {
+                return;
+            }
+
+            boolean inVillageCraftCity = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
+            boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
+            boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
+            boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
+            boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+
+            if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
+                handleOnPlayerRightClickItem(event, stack);
+
+            } else if (inOasis && !stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS)) {
+                handleOnPlayerRightClickItem(event, stack);
+
+            } else if (inSwedishFurnitureStore && !stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS)) {
+                handleOnPlayerRightClickItem(event, stack);
+
+            } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
+                handleOnPlayerRightClickItem(event, stack);
+
+            } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+                handleOnPlayerRightClickItem(event, stack);
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void onPlayerEntityInteract(PlayerInteractEvent.EntityInteract event) {
         if (ModList.get().isLoaded("luckperms")) {
             ItemStack stack = event.getItemStack();
@@ -251,6 +288,14 @@ public class ModCurrencyToolsEvents {
     }
 
     public static void handleOnPlayerRightClickBlock(PlayerInteractEvent.RightClickBlock event, ItemStack stack) {
+        event.getEntity().displayClientMessage(Component.translatable("actionbar.villagecraft3essentials.tool_conversation_hint"), true);
+        event.getEntity().drop(stack.copy(), true);
+        stack.shrink(1);
+        event.setCancellationResult(InteractionResult.FAIL);
+        event.setCanceled(true);
+    }
+
+    public static void handleOnPlayerRightClickItem(PlayerInteractEvent.RightClickItem event, ItemStack stack) {
         event.getEntity().displayClientMessage(Component.translatable("actionbar.villagecraft3essentials.tool_conversation_hint"), true);
         event.getEntity().drop(stack.copy(), true);
         stack.shrink(1);
