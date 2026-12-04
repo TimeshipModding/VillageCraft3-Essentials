@@ -16,6 +16,7 @@ public class ServerConfig {
     public static ModConfigSpec.IntValue JAIL_RELEASE_TIME;
     public static ModConfigSpec.LongValue KICK_COMMAND_COOLDOWN;
     public static ModConfigSpec.DoubleValue WALLET_PERCENTAGE_DROPPED_ON_DEATH;
+    public static ModConfigSpec.BooleanValue ENABLE_VILLAGER_DEATH_LOGGING;
     public static ModConfigSpec.ConfigValue<String> VILLAGECRAFTCITY_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> OASIS_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> SWEDISHFURNITURESTORE_GROUP_NAME;
@@ -40,6 +41,8 @@ public class ServerConfig {
     public static ModConfigSpec.BooleanValue ENABLE_BRASSWORKS_MISSIONS_OVERRIDE;
     public static ModConfigSpec.BooleanValue ENABLE_SETSPAWN_BLUEMAP_MARKER_CREATION;
     public static ModConfigSpec.BooleanValue ENABLE_TOWN_DEBUG_BLUEMAP_MARKERS;
+    public static ModConfigSpec.ConfigValue<String> DISCORD_SERVER_ID;
+    public static ModConfigSpec.ConfigValue<String> DISCORD_JAIL_ROLE_ID;
     public static ModConfigSpec.BooleanValue ENABLE_WAR_SYSTEM_FEATURES;
     public static ModConfigSpec.BooleanValue ENABLE_NAME_TAG_HIDING;
     public static ModConfigSpec.IntValue CORE_RESPAWN_TIME_MIN;
@@ -54,8 +57,6 @@ public class ServerConfig {
     public static ModConfigSpec.IntValue SWEDISHFURNITURESTORE_COMPLETED_MISSIONS;
     public static ModConfigSpec.IntValue LONDON_COMPLETED_MISSIONS;
     public static ModConfigSpec.IntValue BLACKWATER_COMPLETED_MISSIONS;
-    public static ModConfigSpec.ConfigValue<String> DISCORD_SERVER_ID;
-    public static ModConfigSpec.ConfigValue<String> DISCORD_JAIL_ROLE_ID;
     public static final ModConfigSpec SPEC;
 
     static {
@@ -105,10 +106,17 @@ public class ServerConfig {
 
         BUILDER.pop();
         BUILDER.push("Wallet Config");
+        BUILDER.comment("The percentage of total items stored in a player's wallet that is dropped on death");
 
         WALLET_PERCENTAGE_DROPPED_ON_DEATH = BUILDER
-                .comment("The percentage of total items stored in a player's wallet that is dropped on death")
                 .defineInRange("walletPercentageDroppedOnDeath", 0.25, 0, 1);
+
+        BUILDER.pop();
+        BUILDER.push("Villager Death Logging");
+        BUILDER.comment("Enable logging all villager deaths into villager-deaths.log");
+
+        ENABLE_VILLAGER_DEATH_LOGGING = BUILDER
+                .define("enableVillagerDeathLogging", false);
 
         BUILDER.pop();
         BUILDER.push("Town Luckperms Group Names");
@@ -206,6 +214,15 @@ public class ServerConfig {
                 .define("enableTownDebugBluemapMarkers", false);
 
         BUILDER.pop();
+        BUILDER.push("Discord Integration Config");
+        BUILDER.comment("IDs needed for VillageCraft 3 Essentials' Discord Integration features");
+
+        DISCORD_SERVER_ID = BUILDER
+                .define("discordServerID", "");
+        DISCORD_JAIL_ROLE_ID = BUILDER
+                .define("discordJailRoleID", "");
+
+        BUILDER.pop();
         BUILDER.push("War System Config");
 
         ENABLE_WAR_SYSTEM_FEATURES = BUILDER
@@ -250,15 +267,6 @@ public class ServerConfig {
         BLACKWATER_COMPLETED_MISSIONS = BUILDER
                 .comment("Number of missions members of BlackWater have completed on the main server. This value is added to BlackWater's war points")
                 .defineInRange("blackWaterCompletedMissions", 0, 0, Integer.MAX_VALUE);
-
-        BUILDER.pop();
-        BUILDER.push("Discord Integration Config");
-        BUILDER.comment("IDs needed for VillageCraft 3 Essentials' Discord Integration features");
-
-        DISCORD_SERVER_ID = BUILDER
-                .define("discordServerID", "");
-        DISCORD_JAIL_ROLE_ID = BUILDER
-                .define("discordJailRoleID", "");
 
         BUILDER.pop();
         SPEC = BUILDER.build();
