@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-14T20:28:53.1145454	Tags for minecraft:block mod id villagecraft3essentials
+// 1.21.1	2026-12-05T17:12:01.9992419	Tags for minecraft:block mod id villagecraft3essentials
 2911d88700b5064c5f68d2973270e946937bd74d data/c/tags/block/ores.json
 a48b7a71beef6a16fff4f22aa425b7a2f8d29619 data/c/tags/block/ores/amber.json
 e1b1c7f5d752af3f097501147e4b42b89bfafae2 data/c/tags/block/ores/jade.json
@@ -16,4 +16,5 @@ a797c5813801e8ef3a238a3b0f667e2a11d0e10e data/c/tags/block/storage_blocks/ruby.j
 97e4bd2a1a0842580216d0f7f48011b40903b3fc data/minecraft/tags/block/mineable/pickaxe.json
 7cb55f9db179a7808f3690dec081ef36501f02f6 data/minecraft/tags/block/needs_iron_tool.json
 0ae7ac5e1a93d6a06bc1c308d81955f4c242064d data/minecraft/tags/block/needs_stone_tool.json
+ad7d22c6149dd9a7d399f523dec5aa46ecd689f8 data/minecraft/tags/block/wool.json
 9254e42a160afbd9df5b0fdf806eef9c4bad8ece data/villagecraft3essentials/tags/block/moles_spawnable_on.json

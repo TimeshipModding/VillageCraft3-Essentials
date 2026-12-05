@@ -316,6 +316,7 @@ public class EssentialsTab {
                 pOutput.accept(OASIS_GAMBLING_CHIP_2);
                 pOutput.accept(OASIS_GAMBLING_CHIP_3);
                 pOutput.accept(OASIS_GAMBLING_CHIP_4);
+                pOutput.accept(SWEDISH_FURNITURE_STORE_BLAHAJ);
                 pOutput.accept(LONDON_HAT_1);
                 pOutput.accept(LONDON_HAT_2);
             }).build());

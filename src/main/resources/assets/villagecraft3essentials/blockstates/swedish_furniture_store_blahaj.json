@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "villagecraft3essentials:block/swedish_furniture_store_blahaj"
+    },
+    "facing=east": {
+      "model": "villagecraft3essentials:block/swedish_furniture_store_blahaj", "y": 90
+    },
+    "facing=south": {
+      "model": "villagecraft3essentials:block/swedish_furniture_store_blahaj", "y": 180
+    },
+    "facing=west": {
+      "model": "villagecraft3essentials:block/swedish_furniture_store_blahaj", "y": 270
+    }
+  }
+}

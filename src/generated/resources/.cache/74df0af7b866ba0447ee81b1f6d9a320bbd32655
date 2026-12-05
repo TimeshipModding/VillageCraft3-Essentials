@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-24T17:33:16.4641615	Tags for minecraft:item mod id villagecraft3essentials
+// 1.21.1	2026-12-05T17:08:37.4627466	Tags for minecraft:item mod id villagecraft3essentials
 10f2fb53536b04a376ab0b8dd363f9586b3be9f2 data/accessories/tags/item/hat.json
 f6170b8b1bb00d8fc6096fbdd721c88c0cd7cd02 data/accessories/tags/item/necklace.json
 9f372a52e8ea587fc32e67c84cfb1df1f00910d7 data/aquaculture/tags/item/hook.json
@@ -72,5 +72,6 @@ bbbe68f23d94ae2a72f5380fb7195d7486f0955f data/villagecraft3essentials/tags/item/
 0b8985c335d404121314cd5f56877e0545e6a801 data/villagecraft3essentials/tags/item/oasis_roleplay_items.json
 95e4c5d10e7a62a5b8a0e803c28c148a3a871d38 data/villagecraft3essentials/tags/item/ruby_convertible_tools.json
 d8fe78885a188575a58b0e99544d5101f6b8aced data/villagecraft3essentials/tags/item/silicon_convertible_tools.json
+ad7d22c6149dd9a7d399f523dec5aa46ecd689f8 data/villagecraft3essentials/tags/item/swedish_furniture_stores_roleplay_items.json
 5b17bf18bc41884d2782a68c65304261d307e534 data/villagecraft3essentials/tags/item/villagecraft_city_roleplay_items.json
 949460f5d437e9b81eb38a793add2e22cd08fe80 data/villagecraft3essentials/tags/item/wallet_accepted_items.json

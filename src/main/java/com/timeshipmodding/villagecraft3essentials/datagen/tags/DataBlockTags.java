@@ -93,6 +93,8 @@ public class DataBlockTags extends BlockTagsProvider {
                 .add(AMBER_BLOCK.get())
                 .add(SILICON_BLOCK.get())
                 .add(RUBY_BLOCK.get());
+        tag(BlockTags.WOOL)
+                .add(SWEDISH_FURNITURE_STORE_BLAHAJ.get());
 
         // Common Tags
         tag(STORAGE_BLOCKS)

@@ -431,6 +431,8 @@ public class DataItemTags extends ItemTagsProvider {
                 .add(OASIS_GAMBLING_CHIP_2.get())
                 .add(OASIS_GAMBLING_CHIP_3.get())
                 .add(OASIS_GAMBLING_CHIP_4.get());
+        tag(SWEDISH_FURNITURE_STORE_ROLEPLAY_ITEMS)
+                .add(SWEDISH_FURNITURE_STORE_BLAHAJ.asItem());
         tag(LONDON_ROLEPLAY_ITEMS)
                 .add(LONDON_HAT_1.get())
                 .add(LONDON_HAT_2.get());
