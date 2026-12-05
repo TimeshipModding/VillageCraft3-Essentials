@@ -30,6 +30,7 @@ import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.pac
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.atm.AtmRandomConversionRatesPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.data.saveddata.AtmRandomConversionRatesSavedData;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -39,7 +40,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -48,6 +51,7 @@ import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -57,6 +61,13 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.command.ConfigCommand;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @EventBusSubscriber(modid = VillageCraft3Essentials.MODID)
@@ -669,6 +680,28 @@ public class ModEvents {
             boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
             boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
             PacketDistributor.sendToAllPlayers(new LuckpermsTownGroupPacket(event.getEntity().getUUID(), inVillageCraftCity, inOasis, inSwedishFurnitureStore, inLondon, inBlackWater));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (ServerConfig.ENABLE_VILLAGER_DEATH_LOGGING.get() && !event.getEntity().level().isClientSide && event.getEntity() instanceof Villager villager) {
+            Object WRITE_LOCK = new Object();
+            Path logFile = villager.getServer().getWorldPath(LevelResource.ROOT).resolve("villager-deaths.log");
+            String timeFormat = "[" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")) + "] ";
+            String message = timeFormat + villager + " died: " + villager.getCombatTracker().getDeathMessage().getString() + System.lineSeparator();
+
+            Util.ioPool().execute(() -> {
+                synchronized (WRITE_LOCK) {
+                    try {
+                        Files.createDirectories(logFile.getParent());
+                        Files.writeString(logFile, message, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+
+                    } catch (IOException exception) {
+                        VillageCraft3Essentials.LOGGER.error("Failed to write villager death to villager-deaths.log", exception);
+                    }
+                }
+            });
         }
     }
 
