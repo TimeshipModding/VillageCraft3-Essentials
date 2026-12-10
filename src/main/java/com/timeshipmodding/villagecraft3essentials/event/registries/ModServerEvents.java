@@ -196,7 +196,7 @@ public class ModServerEvents {
             header = Component.literal(TabListVariables.tablistCharacters(""));
         }
 
-        String footerString = TabListVariables.tablistCharacters("#N&fOnline: &e#PLAYERCOUNT #N&7| TPS: &a#TPS &7 MSPT: &a#MSPT &7 Uptime: &a#UPTIME &7|");
+        String footerString = TabListVariables.tablistCharacters("#N&fOnline: &e#PLAYERCOUNT &7 &fDay: &e#DAYCOUNT #N&7| TPS: &a#TPS &7 MSPT: &a#MSPT &7 Uptime: &a#UPTIME &7|");
         Component footer = Component.literal(footerString);
         player.connection.send(new ClientboundTabListPacket(header, footer));
     }

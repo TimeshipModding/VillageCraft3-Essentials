@@ -1,8 +1,10 @@
 package com.timeshipmodding.villagecraft3essentials.infrastructure.util;
 
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
+import java.awt.*;
 import java.lang.management.ManagementFactory;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,9 +19,10 @@ public class TabListVariables {
 
         String output = template;
         Map<String, String> placeholders = new HashMap<>();
+        placeholders.put("#PLAYERCOUNT", String.valueOf(getPlayerCount(server)));
+        placeholders.put("#DAYCOUNT", String.valueOf(getDayCount(server)));
         placeholders.put("#TPS", String.format("%.1f", getTPS(server)));
         placeholders.put("#MSPT", String.format("%.1f", getMSPT(server)));
-        placeholders.put("#PLAYERCOUNT", String.valueOf(getPlayerCount(server)));
         placeholders.put("#UPTIME", getServerUptime());
         placeholders.put("#N", "\n");
 
@@ -41,6 +44,10 @@ public class TabListVariables {
 
     private static int getPlayerCount(MinecraftServer server) {
         return server.getPlayerList().getPlayerCount();
+    }
+
+    private static long getDayCount(MinecraftServer server) {
+        return server.getLevel(ServerLevel.OVERWORLD).getDayTime() / 24000L % 2147483647L;
     }
 
     private static String getServerUptime() {
