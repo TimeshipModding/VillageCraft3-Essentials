@@ -2,11 +2,14 @@ package com.timeshipmodding.villagecraft3essentials.event.registries;
 
 import com.timeshipmodding.villagecraft3essentials.VillageCraft3Essentials;
 import com.timeshipmodding.villagecraft3essentials.compat.luckperms.LuckpermsMethods;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.data.cache.LuckpermsTownGroupCache;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.interfacing.IHorseInventoryMenuEntity;
-import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.handler.client.HorseCurrencyArmorClientHandler;
-import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.HorseSyncCurrencyArmorEquipPacket;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.handler.client.AnimalCurrencyArmorClientHandler;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.AnimalSyncCurrencyArmorEquipPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.config.ServerConfig;
-import com.timeshipmodding.villagecraft3essentials.infrastructure.handler.item.HorseCurrencyArmorItemHandler;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.handler.item.AnimalArmorItemHandler;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.tags.registries.CommonItemTags;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.tags.registries.CompatItemTags;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.tags.registries.ModItemTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket;
@@ -16,7 +19,6 @@ import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
-import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.inventory.HorseInventoryMenu;
 import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.ArmorItem;
@@ -41,7 +43,7 @@ public class ModCurrencyToolsEvents {
     @SubscribeEvent
     public static void onPlayerLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
         if (ModList.get().isLoaded("luckperms")) {
-            if (event.getSide() == LogicalSide.CLIENT) {
+            if (event.getSide().isClient()) {
                 return;
             }
 
@@ -80,19 +82,31 @@ public class ModCurrencyToolsEvents {
         if (ModList.get().isLoaded("luckperms")) {
             ItemStack stack = event.getItemStack();
 
-            if (event.getSide() == LogicalSide.CLIENT) {
-                return;
-            }
-
             if (stack.getItem() instanceof ArmorItem || !(stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS))) {
                 return;
             }
 
-            boolean inVillageCraftCity = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
-            boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
-            boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
-            boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
-            boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            boolean inVillageCraftCity = false;
+            boolean inOasis = false;
+            boolean inSwedishFurnitureStore = false;
+            boolean inLondon = false;
+            boolean inBlackWater = false;
+
+            if (event.getSide().isServer()) {
+                inVillageCraftCity = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
+                inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
+                inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
+                inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
+                inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            }
+
+            else if (event.getSide().isClient()) {
+                inVillageCraftCity = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
+                inOasis = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.OASIS_GROUP_NAME.get());
+                inSwedishFurnitureStore = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
+                inLondon = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.LONDON_GROUP_NAME.get());
+                inBlackWater = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            }
 
             if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerRightClickBlock(event, stack);
@@ -121,7 +135,11 @@ public class ModCurrencyToolsEvents {
                 return;
             }
 
-            if (stack.getItem() instanceof ArmorItem || !(stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS))) {
+            if (!stack.is(CommonItemTags.TOOLS_FISHING_ROD)) {
+                return;
+            }
+
+            if (!(stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS))) {
                 return;
             }
 
@@ -154,9 +172,9 @@ public class ModCurrencyToolsEvents {
         if (ModList.get().isLoaded("luckperms")) {
             ItemStack stack = event.getItemStack();
 
-            if (event.getLevel().isClientSide()) {
+            if (event.getSide().isClient()) {
                 if (stack.getItem() instanceof AnimalArmorItem) {
-                    if (!HorseCurrencyArmorClientHandler.canEquip()) {
+                    if (!AnimalCurrencyArmorClientHandler.canEquip()) {
                         event.setCanceled(true);
                         event.setCancellationResult(InteractionResult.FAIL);
                     }
@@ -166,7 +184,7 @@ public class ModCurrencyToolsEvents {
             }
 
             if (event.getTarget() instanceof AbstractHorse && stack.getItem() instanceof AnimalArmorItem) {
-                HorseCurrencyArmorItemHandler handler = event.getTarget().getCapability(ModEvents.HORSE_ARMOR_CAPABILITY);
+                AnimalArmorItemHandler handler = event.getTarget().getCapability(ModEvents.ANIMAL_ARMOR_CAPABILITY);
                 boolean canEquip = false;
 
                 if (handler != null) {
@@ -174,10 +192,8 @@ public class ModCurrencyToolsEvents {
                 }
 
                 if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-                    PacketDistributor.sendToPlayer(serverPlayer, new HorseSyncCurrencyArmorEquipPacket(canEquip));
-                    serverPlayer.getServer().tell(new TickTask(serverPlayer.getServer().getTickCount() + 1, () -> {
-                        PacketDistributor.sendToPlayer(serverPlayer, new HorseSyncCurrencyArmorEquipPacket(false));
-                    }));
+                    PacketDistributor.sendToPlayer(serverPlayer, new AnimalSyncCurrencyArmorEquipPacket(canEquip));
+                    serverPlayer.getServer().tell(new TickTask(serverPlayer.getServer().getTickCount() + 1, () -> PacketDistributor.sendToPlayer(serverPlayer, new AnimalSyncCurrencyArmorEquipPacket(false))));
                 }
 
                 if (!canEquip) {
@@ -187,11 +203,11 @@ public class ModCurrencyToolsEvents {
                     event.setCancellationResult(InteractionResult.FAIL);
                     event.setCanceled(true);
 
-                    if (event.getEntity() instanceof ServerPlayer serverPlayer && event.getTarget() instanceof Horse horse) {
-                        List<SynchedEntityData.DataValue<?>> changes = horse.getEntityData().packDirty();
+                    if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+                        List<SynchedEntityData.DataValue<?>> changes = event.getTarget().getEntityData().packDirty();
 
                         if (changes != null && !changes.isEmpty()) {
-                            ClientboundSetEntityDataPacket packet = new ClientboundSetEntityDataPacket(horse.getId(), changes);
+                            ClientboundSetEntityDataPacket packet = new ClientboundSetEntityDataPacket(event.getTarget().getId(), changes);
                             serverPlayer.connection.send(packet);
                         }
                     }
@@ -208,13 +224,15 @@ public class ModCurrencyToolsEvents {
     @SubscribeEvent
     public static void onPlayerTickPost(PlayerTickEvent.Post event) {
         if (ModList.get().isLoaded("luckperms")) {
-            if (event.getEntity().level().isClientSide()) return;
+            if (event.getEntity().level().isClientSide()) {
+                return;
+            }
 
             if (event.getEntity().containerMenu instanceof HorseInventoryMenu horseInventoryMenu) {
                 ItemStack stack = horseInventoryMenu.getSlot(1).getItem();
 
                 if (!stack.isEmpty() && horseInventoryMenu instanceof IHorseInventoryMenuEntity iHorseInventoryMenuEntity) {
-                    HorseCurrencyArmorItemHandler handler = iHorseInventoryMenuEntity.getEntity().getCapability(ModEvents.HORSE_ARMOR_CAPABILITY);
+                    AnimalArmorItemHandler handler = iHorseInventoryMenuEntity.getEntity().getCapability(ModEvents.ANIMAL_ARMOR_CAPABILITY);
 
                     if (handler != null && !handler.canPlayerEquip(event.getEntity(), stack)) {
                         ItemStack stackToDrop = horseInventoryMenu.getSlot(1).remove(stack.getCount());
@@ -267,9 +285,41 @@ public class ModCurrencyToolsEvents {
     @SubscribeEvent
     public static void onEntityHurt(@NotNull LivingIncomingDamageEvent event) {
         if (ModList.get().isLoaded("luckperms")) {
-            if (!event.getEntity().level().isClientSide && cancelDamage) {
-                event.setCanceled(true);
-                cancelDamage = false;
+            if (!event.getEntity().level().isClientSide) {
+                if (cancelDamage) {
+                    event.setCanceled(true);
+                    cancelDamage = false;
+                }
+
+                if (event.getSource().getEntity() instanceof ServerPlayer player) {
+                    ItemStack stack = player.getInventory().getSelected();
+
+                    if (!(stack.is(CompatItemTags.VANILLA_BACKPORT_SPEARS)) && !(stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS))) {
+                        return;
+                    }
+
+                    boolean inVillageCraftCity = LuckpermsMethods.isInGroup(player, ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
+                    boolean inOasis = LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get());
+                    boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(player, ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
+                    boolean inLondon = LuckpermsMethods.isInGroup(player, ServerConfig.LONDON_GROUP_NAME.get());
+                    boolean inBlackWater = LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get());
+
+                    if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
+                        handleOnEntityHurt(event, stack, player);
+
+                    } else if (inOasis && !stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS)) {
+                        handleOnEntityHurt(event, stack, player);
+
+                    } else if (inSwedishFurnitureStore && !stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS)) {
+                        handleOnEntityHurt(event, stack, player);
+
+                    } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
+                        handleOnEntityHurt(event, stack, player);
+
+                    } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+                        handleOnEntityHurt(event, stack, player);
+                    }
+                }
             }
         }
     }
@@ -313,6 +363,13 @@ public class ModCurrencyToolsEvents {
 
         cancelDamage = true;
         event.getEntity().drop(stack.copy(), true);
+        stack.shrink(1);
+        event.setCanceled(true);
+    }
+
+    public static void handleOnEntityHurt(@NotNull LivingIncomingDamageEvent event, ItemStack stack, ServerPlayer player) {
+        player.displayClientMessage(Component.translatable("actionbar.villagecraft3essentials.tool_conversation_hint"), true);
+        player.drop(stack.copy(), true);
         stack.shrink(1);
         event.setCanceled(true);
     }

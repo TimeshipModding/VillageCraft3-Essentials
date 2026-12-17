@@ -8,6 +8,7 @@ import com.timeshipmodding.villagecraft3essentials.compat.creategoggles.event.re
 import com.timeshipmodding.villagecraft3essentials.compat.creategoggles.registries.ModCGRegistry;
 import com.timeshipmodding.villagecraft3essentials.compat.farmersdelight.registries.ModFDRegistry;
 import com.timeshipmodding.villagecraft3essentials.compat.luckperms.event.registries.ModLuckpermsEvents;
+import com.timeshipmodding.villagecraft3essentials.compat.vanillabackport.event.registries.ModVanillaBackportEvents;
 import com.timeshipmodding.villagecraft3essentials.compat.vanillabackport.registries.ModVanillaBackportRegistry;
 import com.timeshipmodding.villagecraft3essentials.content.block.registries.ModBlocks;
 import com.timeshipmodding.villagecraft3essentials.content.block.entity.registries.ModBlockEntities;
@@ -85,6 +86,7 @@ public class VillageCraft3Essentials {
 
         if (ModList.get().isLoaded("vanillabackport")) {
             ModVanillaBackportRegistry.register(modEventBus);
+            ModVanillaBackportEvents.registerEvents(modEventBus);
         }
     }
 }

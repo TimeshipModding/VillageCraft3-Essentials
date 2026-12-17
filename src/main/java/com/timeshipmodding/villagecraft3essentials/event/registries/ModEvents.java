@@ -24,7 +24,7 @@ import com.timeshipmodding.villagecraft3essentials.infrastructure.data.attachmen
 import com.timeshipmodding.villagecraft3essentials.infrastructure.data.JailAndPardonCommandData;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.data.saveddata.SpawnSavedData;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.data.saveddata.WarPointsSavedData;
-import com.timeshipmodding.villagecraft3essentials.infrastructure.handler.item.HorseCurrencyArmorItemHandler;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.handler.item.AnimalArmorItemHandler;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.DebugTownPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.LuckpermsTownGroupPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.atm.AtmRandomConversionRatesPacket;
@@ -77,7 +77,7 @@ public class ModEvents {
     public record TeleportCommandsData(ServerLevel serverLevel, int ticksLeft, Vec3 startPos, int[] destination, Component teleportMessage) {}
     public record TpaCommandData(ServerLevel serverLevel, int ticksLeft, Vec3 startPos, ServerPlayer targetPlayer, ServerPlayer requestingPlayer, Component targetPlayerMessage, Component requestingPlayerMessage, String teleportType) {}
     private static final List<CoreRespawnData> PENDING_CORE_RESPAWNS = new ArrayList<>();
-    public static final EntityCapability<HorseCurrencyArmorItemHandler, Void> HORSE_ARMOR_CAPABILITY = EntityCapability.createVoid(ResourceLocation.fromNamespaceAndPath(VillageCraft3Essentials.MODID, "horse_armor_handler"), HorseCurrencyArmorItemHandler.class);
+    public static final EntityCapability<AnimalArmorItemHandler, Void> ANIMAL_ARMOR_CAPABILITY = EntityCapability.createVoid(ResourceLocation.fromNamespaceAndPath(VillageCraft3Essentials.MODID, "horse_armor_handler"), AnimalArmorItemHandler.class);
 
     @SubscribeEvent
     public static void onCommandsRegister(RegisterCommandsEvent event) {
@@ -621,9 +621,9 @@ public class ModEvents {
     @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerEntity(
-                HORSE_ARMOR_CAPABILITY,
+                ANIMAL_ARMOR_CAPABILITY,
                 EntityType.HORSE,
-                (entity, context) -> new HorseCurrencyArmorItemHandler()
+                (entity, context) -> new AnimalArmorItemHandler()
         );
 
         if (ModList.get().isLoaded("aquaculture")) {
@@ -673,7 +673,7 @@ public class ModEvents {
 
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        if (ServerConfig.ENABLE_WAR_SYSTEM_FEATURES.get() && ServerConfig.ENABLE_NAME_TAG_HIDING.get() && ModList.get().isLoaded("luckperms")) {
+        if (ModList.get().isLoaded("luckperms")) {
             boolean inVillageCraftCity = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
             boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
             boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());

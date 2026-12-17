@@ -68,11 +68,25 @@ public class ModBluemapEvents {
 
                 api.getWorld(event.getServer().overworld()).ifPresent(world -> {
                     for (BlueMapMap map : world.getMaps()) {
-                        map.getMarkerSets().put("villagecraft-city", finalVillagecraftCity);
-                        map.getMarkerSets().put("oasis", finalOasis);
-                        map.getMarkerSets().put("swedishFurnitureStore", finalSwedishFurnitureStore);
-                        map.getMarkerSets().put("london", finalLondon);
-                        map.getMarkerSets().put("blackwater", finalBlackWater);
+                        if (finalVillagecraftCity != null) {
+                            map.getMarkerSets().put("villagecraftCity", finalVillagecraftCity);
+                        }
+
+                        if (finalVillagecraftCity != null) {
+                            map.getMarkerSets().put("oasis", finalOasis);
+                        }
+
+                        if (finalVillagecraftCity != null) {
+                            map.getMarkerSets().put("swedishFurnitureStore", finalSwedishFurnitureStore);
+                        }
+
+                        if (finalVillagecraftCity != null) {
+                            map.getMarkerSets().put("london", finalLondon);
+                        }
+
+                        if (finalVillagecraftCity != null) {
+                            map.getMarkerSets().put("blackWater", finalBlackWater);
+                        }
                     }
                 });
             });

@@ -20,7 +20,7 @@ public class RefreshLuckpermsTownGroupsCommand {
     }
 
     private int execute(CommandContext<CommandSourceStack> context) {
-        if (ServerConfig.ENABLE_WAR_SYSTEM_FEATURES.get() && ServerConfig.ENABLE_NAME_TAG_HIDING.get() && ModList.get().isLoaded("luckperms")) {
+        if (ModList.get().isLoaded("luckperms")) {
             for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
                 boolean inVillageCraftCity = LuckpermsMethods.isInGroup(player, ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
                 boolean inOasis = LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get());
@@ -33,7 +33,7 @@ public class RefreshLuckpermsTownGroupsCommand {
             return 1;
         }
 
-        MutableComponent message = Component.literal("War features are not enabled, name tag hiding is not enabled or luckperms is not installed. To enable war features and name tag hiding, enable them in the VillageCraft 3 Essentials Server Config.").withStyle(ChatFormatting.RED);
+        MutableComponent message = Component.literal("Luckperms is not installed on the server.").withStyle(ChatFormatting.RED);
         context.getSource().sendFailure(message);
         return 0;
     }

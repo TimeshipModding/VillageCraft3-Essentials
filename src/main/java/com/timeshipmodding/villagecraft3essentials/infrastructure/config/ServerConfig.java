@@ -92,10 +92,10 @@ public class ServerConfig {
 
         JAIL_COMMAND_COOLDOWN = BUILDER
                 .comment("The cooldown in seconds between jailing players using /{town} jail")
-                .defineInRange("jailCommandCooldown", 64800, 0, Integer.MAX_VALUE);
+                .defineInRange("jailCommandCooldown", 75600, 0, Integer.MAX_VALUE);
         JAIL_RELEASE_TIME = BUILDER
                 .comment("The time in seconds after a player is jailed to when they are automatically pardoned")
-                .defineInRange("jailReleaseTime", 43200, 0, Integer.MAX_VALUE);
+                .defineInRange("jailReleaseTime", 64800, 0, Integer.MAX_VALUE);
 
         BUILDER.pop();
         BUILDER.push("Kick Command Config");

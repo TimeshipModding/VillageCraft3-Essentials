@@ -2,7 +2,7 @@ package com.timeshipmodding.villagecraft3essentials.event.registries;
 
 import com.timeshipmodding.villagecraft3essentials.VillageCraft3Essentials;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.DebugTownPacket;
-import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.HorseSyncCurrencyArmorEquipPacket;
+import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.AnimalSyncCurrencyArmorEquipPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.LuckpermsTownGroupPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.wallet.OpenWalletMenuPacket;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.networking.packet.atm.*;
@@ -63,8 +63,8 @@ public class ModNetworkingEvents {
 
         // playBidirectional
         registrar.playBidirectional(
-                HorseSyncCurrencyArmorEquipPacket.TYPE,
-                HorseSyncCurrencyArmorEquipPacket.STREAM_CODEC,
-                HorseSyncCurrencyArmorEquipPacket::handle);
+                AnimalSyncCurrencyArmorEquipPacket.TYPE,
+                AnimalSyncCurrencyArmorEquipPacket.STREAM_CODEC,
+                AnimalSyncCurrencyArmorEquipPacket::handle);
     }
 }

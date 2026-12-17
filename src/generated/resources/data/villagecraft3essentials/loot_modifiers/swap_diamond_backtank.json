@@ -6,7 +6,15 @@
     }
   ],
   "type": "villagecraft3essentials:swap_compat_item_loot_modifier",
-  "conditions": [],
+  "conditions": [
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "block": "creategoggles:diamond_backtank",
+        "condition": "minecraft:block_state_property"
+      }
+    }
+  ],
   "replacementCurrency1": "villagecraft3essentials:jade_backtank",
   "replacementCurrency2": "villagecraft3essentials:amber_backtank",
   "replacementCurrency3": "villagecraft3essentials:silicon_backtank",

@@ -101,7 +101,8 @@ public class DataGlobalLootModifiers extends GlobalLootModifierProvider {
         add("swap_goggle_diamond_helmet", new SwapCompatItemLootModifier(new LootItemCondition[]{},
                         ResourceLocation.fromNamespaceAndPath("creategoggles", "goggle_diamond_helmet"), GOGGLE_JADE_HELMET.get(), GOGGLE_AMBER_HELMET.get(), GOGGLE_SILICON_HELMET.get(), GOGGLE_RUBY_HELMET.get()),
                 List.of(new ModLoadedCondition("creategoggles")));
-        add("swap_diamond_backtank", new SwapCompatItemLootModifier(new LootItemCondition[]{},
+        add("swap_diamond_backtank", new SwapCompatItemLootModifier(new LootItemCondition[]{
+                InvertedLootItemCondition.invert(LootItemBlockStatePropertyCondition.hasBlockStateProperties(BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("creategoggles", "diamond_backtank")))).build()},
                         ResourceLocation.fromNamespaceAndPath("creategoggles", "diamond_backtank"), JADE_BACKTANK.get(), AMBER_BACKTANK.get(), SILICON_BACKTANK.get(), RUBY_BACKTANK.get()),
                 List.of(new ModLoadedCondition("creategoggles")));
         add("swap_diamond_knife", new SwapCompatItemLootModifier(new LootItemCondition[]{},

@@ -9,8 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 
-public class HorseCurrencyArmorItemHandler extends ItemStackHandler {
-    public HorseCurrencyArmorItemHandler() {
+public class AnimalArmorItemHandler extends ItemStackHandler {
+    public AnimalArmorItemHandler() {
         super(2);
     }
 
@@ -25,8 +25,10 @@ public class HorseCurrencyArmorItemHandler extends ItemStackHandler {
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (slot == 0 && stack.getItem() instanceof AnimalArmorItem) {
-            return stack;
+        if (slot == 0) {
+            if (stack.getItem() instanceof AnimalArmorItem) {
+                return stack;
+            }
         }
 
         return super.insertItem(slot, stack, simulate);
@@ -34,7 +36,7 @@ public class HorseCurrencyArmorItemHandler extends ItemStackHandler {
 
     public boolean canPlayerEquip(Player player, ItemStack stack) {
         if (!(stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.JADE_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.AMBER_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS) || stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS))) {
-            return false;
+            return true;
         }
 
         boolean inVillageCraftCity = LuckpermsMethods.isInGroup(player, ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());

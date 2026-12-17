@@ -4,7 +4,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class HorseCurrencyArmorClientHandler {
+public class AnimalCurrencyArmorClientHandler {
     private static boolean serverSaysCanEquip = false;
 
     public static void setCanEquipState(boolean state) {

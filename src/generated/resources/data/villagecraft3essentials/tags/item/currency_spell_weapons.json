@@ -1,0 +1,54 @@
+{
+  "values": [
+    "minecraft:diamond_sword",
+    "villagecraft3essentials:jade_sword",
+    "villagecraft3essentials:amber_sword",
+    "villagecraft3essentials:silicon_sword",
+    "villagecraft3essentials:ruby_sword",
+    "minecraft:diamond_axe",
+    "villagecraft3essentials:jade_axe",
+    "villagecraft3essentials:amber_axe",
+    "villagecraft3essentials:silicon_axe",
+    "villagecraft3essentials:ruby_axe",
+    {
+      "id": "archers:diamond_spear",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:jade_spear",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:amber_spear",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:silicon_spear",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:ruby_spear",
+      "required": false
+    },
+    {
+      "id": "aquaculture:diamond_fillet_knife",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:jade_fillet_knife",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:amber_fillet_knife",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:silicon_fillet_knife",
+      "required": false
+    },
+    {
+      "id": "villagecraft3essentials:ruby_fillet_knife",
+      "required": false
+    }
+  ]
+}

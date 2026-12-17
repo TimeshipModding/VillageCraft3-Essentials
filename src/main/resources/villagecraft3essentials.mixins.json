@@ -5,7 +5,12 @@
   "mixins": [
     "HorseInventoryMenuMixin",
     "ItemMixin",
-    "MouseHandlerMixinAccessor"
+    "MouseHandlerMixinAccessor",
+    "compat.spell_engine.SpellHelperMixin",
+    "compat.vanillabackport.NautilusInventoryMenuMixin"
+  ],
+  "client": [
+    "compat.spell_engine.SpellHotbarMixin"
   ],
   "injectors": {
     "defaultRequire": 1
