@@ -4,7 +4,6 @@ import com.blackgear.vanillabackport.common.level.entities.mob.animal.nautilus.A
 import com.blackgear.vanillabackport.common.level.inventory.NautilusInventoryMenu;
 import com.blackgear.vanillabackport.common.level.items.NautilusArmorItem;
 import com.blackgear.vanillabackport.common.registries.entities.ModEntityTypes;
-import com.timeshipmodding.villagecraft3essentials.compat.bluemap.event.registries.ModBluemapEvents;
 import com.timeshipmodding.villagecraft3essentials.event.registries.ModEvents;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.handler.item.AnimalArmorItemHandler;
 import com.timeshipmodding.villagecraft3essentials.infrastructure.interfacing.INautilusInventoryMenuEntity;
