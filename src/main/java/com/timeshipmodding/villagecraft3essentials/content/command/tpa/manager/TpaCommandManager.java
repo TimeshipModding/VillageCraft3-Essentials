@@ -152,7 +152,7 @@ public class TpaCommandManager {
             return true;
 
         } else {
-            targetPlayer.sendSystemMessage(Component.literal("You have no pending tpa requests to accept").withStyle(ChatFormatting.RED));
+            targetPlayer.sendSystemMessage(Component.literal("You have no pending tpa requests to accept.").withStyle(ChatFormatting.RED));
             return false;
         }
     }
