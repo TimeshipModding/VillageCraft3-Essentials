@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
 
-public record LuckpermsTownGroupPacket(UUID playerUuid, boolean inVillageCraftCity, boolean inOasis, boolean inSwedishFurnitureStore, boolean inLondon, boolean inBlackWater) implements CustomPacketPayload {
+public record LuckpermsTownGroupPacket(UUID playerUuid, boolean inVillageCraftCity, boolean inOasis, boolean inSwedishFurnitureStore, boolean inLondon, boolean inVantablackDemons) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<LuckpermsTownGroupPacket> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(VillageCraft3Essentials.MODID, "luckperms_town_group_packet"));
 
     public static final StreamCodec<FriendlyByteBuf, LuckpermsTownGroupPacket> STREAM_CODEC = StreamCodec.composite(
@@ -21,7 +21,7 @@ public record LuckpermsTownGroupPacket(UUID playerUuid, boolean inVillageCraftCi
             ByteBufCodecs.BOOL, LuckpermsTownGroupPacket::inOasis,
             ByteBufCodecs.BOOL, LuckpermsTownGroupPacket::inSwedishFurnitureStore,
             ByteBufCodecs.BOOL, LuckpermsTownGroupPacket::inLondon,
-            ByteBufCodecs.BOOL, LuckpermsTownGroupPacket::inBlackWater,
+            ByteBufCodecs.BOOL, LuckpermsTownGroupPacket::inVantablackDemons,
             LuckpermsTownGroupPacket::new
     );
 
@@ -32,7 +32,7 @@ public record LuckpermsTownGroupPacket(UUID playerUuid, boolean inVillageCraftCi
 
     public static void handle(final LuckpermsTownGroupPacket payload, final IPayloadContext context) {
         context.enqueueWork(() -> {
-            LuckpermsTownGroupCache.setPlayerStatus(payload.playerUuid(), payload.inVillageCraftCity(), payload.inOasis(), payload.inSwedishFurnitureStore(), payload.inLondon(), payload.inBlackWater());
+            LuckpermsTownGroupCache.setPlayerStatus(payload.playerUuid(), payload.inVillageCraftCity(), payload.inOasis(), payload.inSwedishFurnitureStore(), payload.inLondon(), payload.inVantablackDemons());
         });
     }
 }

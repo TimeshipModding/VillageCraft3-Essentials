@@ -10,7 +10,7 @@ public class MissionSavedData extends SavedData {
     private int oasisCompletedMissions = 0;
     private int swedishFurnitureStoreCompletedMissions = 0;
     private int londonCompletedMissions = 0;
-    private int blackWaterCompletedMissions = 0;
+    private int vantablackDemonsCompletedMissions = 0;
 
     public int getVillagecraftCityCompletedMissions() {
         return this.villagecraftCityCompletedMissions;
@@ -28,8 +28,8 @@ public class MissionSavedData extends SavedData {
         return this.londonCompletedMissions;
     }
 
-    public int getBlackWaterCompletedMissions() {
-        return this.blackWaterCompletedMissions;
+    public int getVantablackDemonsCompletedMissions() {
+        return this.vantablackDemonsCompletedMissions;
     }
 
     public void addVillagecraftCityCompletedMissions(int amount) {
@@ -52,8 +52,8 @@ public class MissionSavedData extends SavedData {
         this.setDirty();
     }
 
-    public void addBlackWaterCompletedMissions(int amount) {
-        this.blackWaterCompletedMissions += amount;
+    public void addVantablackDemonsCompletedMissions(int amount) {
+        this.vantablackDemonsCompletedMissions += amount;
         this.setDirty();
     }
 
@@ -77,8 +77,8 @@ public class MissionSavedData extends SavedData {
         this.setDirty();
     }
 
-    public void resetBlackWaterCompletedMissions() {
-        this.blackWaterCompletedMissions = 0;
+    public void resetVantablackDemonsCompletedMissions() {
+        this.vantablackDemonsCompletedMissions = 0;
         this.setDirty();
     }
 
@@ -92,7 +92,7 @@ public class MissionSavedData extends SavedData {
         data.oasisCompletedMissions = tag.getInt("oasisCompletedMissions");
         data.swedishFurnitureStoreCompletedMissions = tag.getInt("swedishFurnitureStoreCompletedMissions");
         data.londonCompletedMissions = tag.getInt("londonCompletedMissions");
-        data.blackWaterCompletedMissions = tag.getInt("blackWaterCompletedMissions");
+        data.vantablackDemonsCompletedMissions = tag.getInt("vantablackDemonsCompletedMissions");
         return data;
     }
 
@@ -102,7 +102,7 @@ public class MissionSavedData extends SavedData {
         tag.putInt("oasisCompletedMissions", oasisCompletedMissions);
         tag.putInt("swedishFurnitureStoreCompletedMissions", swedishFurnitureStoreCompletedMissions);
         tag.putInt("londonCompletedMissions", londonCompletedMissions);
-        tag.putInt("blackWaterCompletedMissions", blackWaterCompletedMissions);
+        tag.putInt("vantablackDemonsCompletedMissions", vantablackDemonsCompletedMissions);
         return tag;
     }
 

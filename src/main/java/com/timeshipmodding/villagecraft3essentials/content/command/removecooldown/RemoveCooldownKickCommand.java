@@ -47,11 +47,11 @@ public class RemoveCooldownKickCommand {
                                         .then(Commands.argument("hideMessage", BoolArgumentType.bool())
                                                 .executes(context -> executeLondon(context, EntityArgument.getPlayers(context, "targets"), !BoolArgumentType.getBool(context, "hideMessage"))))))
                 .then(
-                        Commands.literal("blackwater")
+                        Commands.literal("vantablackdemons")
                                 .then(Commands.argument("targets", EntityArgument.players())
-                                        .executes(context -> executeBlackWater(context, EntityArgument.getPlayers(context, "targets"), false))
+                                        .executes(context -> executeVantablackDemons(context, EntityArgument.getPlayers(context, "targets"), false))
                                         .then(Commands.argument("hideMessage", BoolArgumentType.bool())
-                                                .executes(context -> executeBlackWater(context, EntityArgument.getPlayers(context, "targets"), !BoolArgumentType.getBool(context, "hideMessage"))))))));
+                                                .executes(context -> executeVantablackDemons(context, EntityArgument.getPlayers(context, "targets"), !BoolArgumentType.getBool(context, "hideMessage"))))))));
     }
 
     private Component targetPlayerUsername;
@@ -218,22 +218,22 @@ public class RemoveCooldownKickCommand {
         return 1;
     }
 
-    private int executeBlackWater(CommandContext<CommandSourceStack> context, Collection<? extends ServerPlayer> targets, boolean hideMessage) {
+    private int executeVantablackDemons(CommandContext<CommandSourceStack> context, Collection<? extends ServerPlayer> targets, boolean hideMessage) {
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         for (ServerPlayer player : targets) {
             if (player.hasData(ModDataAttachments.KICK_COMMAND_DATA)) {
                 KickCommandData kickCommandData = player.getData(ModDataAttachments.KICK_COMMAND_DATA);
-                player.setData(ModDataAttachments.KICK_COMMAND_DATA, kickCommandData.resetBlackWaterKickCooldown());
+                player.setData(ModDataAttachments.KICK_COMMAND_DATA, kickCommandData.resetVantablackDemonsKickCooldown());
                 targetPlayerUsername = Objects.requireNonNull(player.getDisplayName());
 
                 if (hideMessage) {
                     MutableComponent message = Component.literal("Your ");
-                    message.append(Component.literal("BlackWater").withStyle(groupStyling));
+                    message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
                     message.append(" kick command cooldown has been reset!");
                     player.sendSystemMessage(message, false);
                     return 1;
@@ -242,7 +242,7 @@ public class RemoveCooldownKickCommand {
             } else {
                 MutableComponent message = targetPlayerUsername.copy();
                 message.append(" has no ");
-                message.append(Component.literal("BlackWater").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
                 message.append(" kick command cooldown.");
                 context.getSource().sendFailure(message);
                 return -1;
@@ -252,7 +252,7 @@ public class RemoveCooldownKickCommand {
         MutableComponent message = Component.literal("You have reset ");
         message.append(targetPlayerUsername);
         message.append("'s ");
-        message.append(Component.literal("BlackWater").withStyle(groupStyling));
+        message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
         message.append("kick command cooldown!");
         context.getSource().sendSuccess(() -> message, false);
         return 1;

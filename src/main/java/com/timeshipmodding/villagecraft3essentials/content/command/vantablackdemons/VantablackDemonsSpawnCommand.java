@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -16,9 +16,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
 
-public class BlackWaterSpawnCommand {
-    public BlackWaterSpawnCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("spawn").executes(this::execute)));
+public class VantablackDemonsSpawnCommand {
+    public VantablackDemonsSpawnCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("spawn").executes(this::execute)));
     }
 
     private int execute(CommandContext<CommandSourceStack> context) {
@@ -26,16 +26,16 @@ public class BlackWaterSpawnCommand {
         MinecraftServer server = context.getSource().getServer();
         ServerLevel serverlevel = server.getLevel(ServerLevel.OVERWORLD);
         SpawnSavedData savedData = SpawnSavedData.getData(server);
-        int[] spawn = savedData.getBlackWaterSpawn();
+        int[] spawn = savedData.getVantablackDemonsSpawn();
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         if (spawn[3] != 0 && spawn[4] != 0 && player != null && serverlevel != null) {
             MutableComponent message = Component.literal("You been teleported to ");
-            message.append(Component.literal("BlackWater").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
             message.append(Component.literal("!"));
 
             ModEvents.pendingTeleports.put(player.getUUID(), new ModEvents.TeleportCommandsData(
@@ -50,7 +50,7 @@ public class BlackWaterSpawnCommand {
 
         } else {
             MutableComponent message = Component.literal("No ").withStyle(ChatFormatting.RED);
-            message.append(Component.literal("BlackWater").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demon").withStyle(groupStyling));
             message.append(Component.literal(" spawn position has been set.").withStyle(ChatFormatting.RED));
             context.getSource().sendFailure(message);
             return -1;

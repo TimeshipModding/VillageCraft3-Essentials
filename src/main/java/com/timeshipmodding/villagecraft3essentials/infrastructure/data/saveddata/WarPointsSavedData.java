@@ -15,12 +15,12 @@ public class WarPointsSavedData extends SavedData {
     private int oasisWarPoints = 0;
     private int swedishFurnitureStoreWarPoints = 0;
     private int londonWarPoints = 0;
-    private int blackWaterWarPoints = 0;
+    private int vantablackDemonsWarPoints = 0;
     private int villagecraftCityWarScore = 0;
     private int oasisWarScore = 0;
     private int swedishFurnitureStoreWarScore = 0;
     private int londonWarScore = 0;
-    private int blackWaterWarScore = 0;
+    private int vantablackDemonsWarScore = 0;
 
     public int getVillagecraftCityWarPoints() {
         return this.villagecraftCityWarPoints;
@@ -38,8 +38,8 @@ public class WarPointsSavedData extends SavedData {
         return this.londonWarPoints;
     }
 
-    public int getBlackWaterWarPoints() {
-        return this.blackWaterWarPoints;
+    public int getVantablackDemonsWarPoints() {
+        return this.vantablackDemonsWarPoints;
     }
 
     public int getVillagecraftCityWarScore() {
@@ -58,8 +58,8 @@ public class WarPointsSavedData extends SavedData {
         return this.londonWarScore;
     }
 
-    public int getBlackWaterWarScore() {
-        return this.blackWaterWarScore;
+    public int getVantablackDemonsWarScore() {
+        return this.vantablackDemonsWarScore;
     }
 
     public void addVillagecraftCityWarScore(ServerLevel level, int score) {
@@ -90,9 +90,9 @@ public class WarPointsSavedData extends SavedData {
         this.setDirty();
     }
 
-    public void addBlackWaterWarScore(ServerLevel level, int score) {
-        this.blackWaterWarPoints += ((score * ServerConfig.BLACKWATER_POINT_MULTIPLIER.getAsInt()) + ServerConfig.BLACKWATER_COMPLETED_MISSIONS.getAsInt());
-        this.blackWaterWarScore += score;
+    public void addVantablackDemonsWarScore(ServerLevel level, int score) {
+        this.vantablackDemonsWarPoints += ((score * ServerConfig.VANTABLACKDEMONS_POINT_MULTIPLIER.getAsInt()) + ServerConfig.VANTABLACKDEMONS_COMPLETED_MISSIONS.getAsInt());
+        this.vantablackDemonsWarScore += score;
         this.syncDataToScoreboard(level);
         this.setDirty();
     }
@@ -125,9 +125,9 @@ public class WarPointsSavedData extends SavedData {
         this.setDirty();
     }
 
-    public void removeBlackWaterWarScore(ServerLevel level, int score) {
-        this.blackWaterWarPoints -= ((score * ServerConfig.BLACKWATER_POINT_MULTIPLIER.getAsInt()) + ServerConfig.BLACKWATER_COMPLETED_MISSIONS.getAsInt());
-        this.blackWaterWarScore -= score;
+    public void removeVantablackDemonsWarScore(ServerLevel level, int score) {
+        this.vantablackDemonsWarPoints -= ((score * ServerConfig.VILLAGECRAFTCITY_POINT_MULTIPLIER.getAsInt()) + ServerConfig.VILLAGECRAFTCITY_COMPLETED_MISSIONS.getAsInt());
+        this.vantablackDemonsWarScore -= score;
         this.syncDataToScoreboard(level);
         this.setDirty();
     }
@@ -160,9 +160,9 @@ public class WarPointsSavedData extends SavedData {
         this.setDirty();
     }
 
-    public void resetBlackWaterWarScore(ServerLevel level) {
-        this.blackWaterWarPoints = 0;
-        this.blackWaterWarScore = 0;
+    public void resetVantablackDemonsWarScore(ServerLevel level) {
+        this.vantablackDemonsWarPoints = 0;
+        this.vantablackDemonsWarScore = 0;
         this.syncDataToScoreboard(level);
         this.setDirty();
     }
@@ -177,12 +177,12 @@ public class WarPointsSavedData extends SavedData {
         data.oasisWarPoints = tag.getInt("oasisWarPoints");
         data.swedishFurnitureStoreWarPoints = tag.getInt("swedishFurnitureStoreWarPoints");
         data.londonWarPoints = tag.getInt("londonWarPoints");
-        data.blackWaterWarPoints = tag.getInt("blackWaterWarPoints");
+        data.vantablackDemonsWarPoints = tag.getInt("vantablackDemonsWarPoints");
         data.villagecraftCityWarScore = tag.getInt("villagecraftCityWarScore");
         data.oasisWarScore = tag.getInt("oasisWarScore");
         data.swedishFurnitureStoreWarScore = tag.getInt("swedishFurnitureStoreWarScore");
         data.londonWarScore = tag.getInt("londonWarScore");
-        data.blackWaterWarScore = tag.getInt("blackWaterWarScore");
+        data.vantablackDemonsWarScore = tag.getInt("vantablackDemonsWarScore");
         return data;
     }
 
@@ -192,12 +192,12 @@ public class WarPointsSavedData extends SavedData {
         tag.putInt("oasisWarPoints", oasisWarPoints);
         tag.putInt("swedishFurnitureStoreWarPoints", swedishFurnitureStoreWarPoints);
         tag.putInt("londonWarPoints", londonWarPoints);
-        tag.putInt("blackWaterWarPoints", blackWaterWarPoints);
+        tag.putInt("vantablackDemonsWarPoints", vantablackDemonsWarPoints);
         tag.putInt("villagecraftCityWarScore", villagecraftCityWarScore);
         tag.putInt("oasisWarScore", oasisWarScore);
         tag.putInt("swedishFurnitureStoreWarScore", swedishFurnitureStoreWarScore);
         tag.putInt("londonWarScore", londonWarScore);
-        tag.putInt("blackWaterWarScore", blackWaterWarScore);
+        tag.putInt("vantablackDemonsWarScore", vantablackDemonsWarScore);
         return tag;
     }
 
@@ -210,7 +210,7 @@ public class WarPointsSavedData extends SavedData {
             scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly("Oasis"), warPointsLeaderboard).set(this.oasisWarPoints);
             scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly("Swedish Furniture Store"), warPointsLeaderboard).set(this.swedishFurnitureStoreWarPoints);
             scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly("London"), warPointsLeaderboard).set(this.londonWarPoints);
-            scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly("BlackWater"), warPointsLeaderboard).set(this.blackWaterWarPoints);
+            scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly("Vantablack Demons"), warPointsLeaderboard).set(this.vantablackDemonsWarPoints);
         }
     }
 

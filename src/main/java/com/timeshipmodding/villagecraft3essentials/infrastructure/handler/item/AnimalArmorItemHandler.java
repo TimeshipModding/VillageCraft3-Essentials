@@ -43,7 +43,7 @@ public class AnimalArmorItemHandler extends ItemStackHandler {
         boolean inOasis = LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get());
         boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(player, ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
         boolean inLondon = LuckpermsMethods.isInGroup(player, ServerConfig.LONDON_GROUP_NAME.get());
-        boolean inBlackWater = LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get());
+        boolean inVantablackDemons = LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
         if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
             return false;
@@ -57,7 +57,7 @@ public class AnimalArmorItemHandler extends ItemStackHandler {
         } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
             return false;
 
-        } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+        } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
             return false;
         }
 

@@ -28,7 +28,7 @@ public class ModBluemapEvents {
                 MarkerSet oasis = null;
                 MarkerSet swedishFurnitureStore = null;
                 MarkerSet london = null;
-                MarkerSet blackWater = null;
+                MarkerSet vantablackDemons = null;
 
                 try (FileReader reader = new FileReader(new File(markersFolder, "villagecraft-city.json"))) {
                     villagecraftCity = MarkerGson.INSTANCE.fromJson(reader, MarkerSet.class);
@@ -54,8 +54,8 @@ public class ModBluemapEvents {
                     ex.printStackTrace();
                 }
 
-                try (FileReader reader = new FileReader(new File(markersFolder,"blackwater.json"))) {
-                    blackWater = MarkerGson.INSTANCE.fromJson(reader, MarkerSet.class);
+                try (FileReader reader = new FileReader(new File(markersFolder,"vantablack-demons.json"))) {
+                    vantablackDemons = MarkerGson.INSTANCE.fromJson(reader, MarkerSet.class);
                 } catch (IOException ex) {
                     ex.printStackTrace();
                 }
@@ -64,7 +64,7 @@ public class ModBluemapEvents {
                 MarkerSet finalOasis = oasis;
                 MarkerSet finalSwedishFurnitureStore = swedishFurnitureStore;
                 MarkerSet finalLondon = london;
-                MarkerSet finalBlackWater = blackWater;
+                MarkerSet finalVantablackDemons = vantablackDemons;
 
                 api.getWorld(event.getServer().overworld()).ifPresent(world -> {
                     for (BlueMapMap map : world.getMaps()) {
@@ -72,20 +72,20 @@ public class ModBluemapEvents {
                             map.getMarkerSets().put("villagecraftCity", finalVillagecraftCity);
                         }
 
-                        if (finalVillagecraftCity != null) {
+                        if (finalOasis != null) {
                             map.getMarkerSets().put("oasis", finalOasis);
                         }
 
-                        if (finalVillagecraftCity != null) {
+                        if (finalSwedishFurnitureStore != null) {
                             map.getMarkerSets().put("swedishFurnitureStore", finalSwedishFurnitureStore);
                         }
 
-                        if (finalVillagecraftCity != null) {
+                        if (finalLondon != null) {
                             map.getMarkerSets().put("london", finalLondon);
                         }
 
-                        if (finalVillagecraftCity != null) {
-                            map.getMarkerSets().put("blackWater", finalBlackWater);
+                        if (finalVantablackDemons != null) {
+                            map.getMarkerSets().put("vantablackDemons", finalVantablackDemons);
                         }
                     }
                 });

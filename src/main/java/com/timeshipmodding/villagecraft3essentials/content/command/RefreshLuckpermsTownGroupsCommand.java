@@ -26,8 +26,8 @@ public class RefreshLuckpermsTownGroupsCommand {
                 boolean inOasis = LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get());
                 boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(player, ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                 boolean inLondon = LuckpermsMethods.isInGroup(player, ServerConfig.LONDON_GROUP_NAME.get());
-                boolean inBlackWater = LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get());
-                PacketDistributor.sendToAllPlayers(new LuckpermsTownGroupPacket(player.getUUID(), inVillageCraftCity, inOasis, inSwedishFurnitureStore, inLondon, inBlackWater));
+                boolean inVantablackDemons = LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
+                PacketDistributor.sendToAllPlayers(new LuckpermsTownGroupPacket(player.getUUID(), inVillageCraftCity, inOasis, inSwedishFurnitureStore, inLondon, inVantablackDemons));
             }
             context.getSource().sendSuccess(() -> Component.literal("Luckperms town group refreshed. Name tag display should now be accurate to town groups."), false);
             return 1;

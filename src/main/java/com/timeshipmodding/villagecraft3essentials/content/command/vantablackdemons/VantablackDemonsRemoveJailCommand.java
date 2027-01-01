@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -14,9 +14,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
 
-public class BlackWaterRemoveJailCommand {
-    public BlackWaterRemoveJailCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("removejail")
+public class VantablackDemonsRemoveJailCommand {
+    public VantablackDemonsRemoveJailCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("removejail")
                 .executes(this::execute)));
     }
 
@@ -25,24 +25,24 @@ public class BlackWaterRemoveJailCommand {
         MinecraftServer server = context.getSource().getServer();
         assert player != null;
         JailSavedData savedData = JailSavedData.getData(server);
-        int[] jail = savedData.getBlackWaterJail();
+        int[] jail = savedData.getVantablackDemonsJail();
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         if (jail[3] != 0 && jail[4] != 0) {
             int[] jail1 = {0, 0, 0, 0, 0};
-            savedData.setBlackWaterJail(jail1);
+            savedData.setVantablackDemonsJail(jail1);
             MutableComponent message = Component.literal("Removed ");
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" jail."));
             context.getSource().sendSuccess(() -> message, true);
             return 1;
         }
 
-        MutableComponent message = Component.literal("BlackWater's").withStyle(groupStyling);
+        MutableComponent message = Component.literal("Vantablack Demons'").withStyle(groupStyling);
         message.append(Component.literal(" jail has not been set.").withStyle(ChatFormatting.RED));
         context.getSource().sendFailure(message);
         return 0;

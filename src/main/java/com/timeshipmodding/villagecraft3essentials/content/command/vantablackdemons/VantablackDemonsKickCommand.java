@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
@@ -22,9 +22,9 @@ import net.neoforged.fml.ModList;
 import java.util.Collection;
 import java.util.Objects;
 
-public class BlackWaterKickCommand {
-    public BlackWaterKickCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("kick")
+public class VantablackDemonsKickCommand {
+    public VantablackDemonsKickCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("kick")
                 .then(
                         Commands.argument("targets", EntityArgument.players())
                                 .executes(p_137810_ -> execute(p_137810_, EntityArgument.getPlayers(p_137810_, "targets"), false))
@@ -45,12 +45,12 @@ public class BlackWaterKickCommand {
         long currentTime = System.currentTimeMillis();
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         for (ServerPlayer player : targets) {
             targetPlayerUsername = Objects.requireNonNull(player.getDisplayName());
-            long lastKicked = player.getData(ModDataAttachments.KICK_COMMAND_DATA).blackWaterKickCooldown();
+            long lastKicked = player.getData(ModDataAttachments.KICK_COMMAND_DATA).vantablackDemonsKickCooldown();
             long cooldownMs = ServerConfig.KICK_COMMAND_COOLDOWN.get() * 1000L;
             long timeLeft = (lastKicked + cooldownMs) - currentTime;
 
@@ -64,7 +64,7 @@ public class BlackWaterKickCommand {
 
                 MutableComponent message = targetPlayerUsername.copy();
                 message.append(Component.literal(" has already been kicked from "));
-                message.append(Component.literal("BlackWater").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
                 message.append(Component.literal("! Wait " + timeString + " to kick them again."));
                 context.getSource().sendFailure(message);
                 return -1;
@@ -76,20 +76,20 @@ public class BlackWaterKickCommand {
 
             if (hideMessage) {
                 MutableComponent message = Component.literal("You have been kicked from ");
-                message.append(Component.literal("BlackWater").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
                 message.append(Component.literal(" and teleported to "));
                 message.append(Component.literal("World Spawn!").withStyle(ChatFormatting.GREEN));
                 player.sendSystemMessage(message, false);
             }
 
-            VillageCraft3Essentials.LOGGER.info("[{}: Kicked {} from BlackWater and teleported them to World Spawn]", context.getSource().getTextName(), targetPlayerUsername.getString());
-            player.setData(ModDataAttachments.KICK_COMMAND_DATA, player.getData(ModDataAttachments.KICK_COMMAND_DATA).setBlackWaterKickCooldown(currentTime));
+            VillageCraft3Essentials.LOGGER.info("[{}: Kicked {} from Vantablack Demons and teleported them to World Spawn]", context.getSource().getTextName(), targetPlayerUsername.getString());
+            player.setData(ModDataAttachments.KICK_COMMAND_DATA, player.getData(ModDataAttachments.KICK_COMMAND_DATA).setVantablackDemonsKickCooldown(currentTime));
         }
 
         MutableComponent message = Component.literal("You have kicked ");
         message.append(targetPlayerUsername);
         message.append(Component.literal(" from "));
-        message.append(Component.literal("BlackWater").withStyle(groupStyling));
+        message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
         message.append(Component.literal(" and teleported them to "));
         message.append(Component.literal("World Spawn!").withStyle(ChatFormatting.GREEN));
         context.getSource().sendSuccess(() -> message, false);

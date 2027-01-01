@@ -35,8 +35,8 @@ public class ModBrassworksMissionsEvents {
             } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.LONDON_GROUP_NAME.get())) {
                 data.addLondonCompletedMissions(1);
 
-            } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.BLACKWATER_GROUP_NAME.get())) {
-                data.addBlackWaterCompletedMissions(1);
+            } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
+                data.addVantablackDemonsCompletedMissions(1);
             }
         }
     }
@@ -67,7 +67,7 @@ public class ModBrassworksMissionsEvents {
         } else if (LuckpermsMethods.isInGroup(player, ServerConfig.LONDON_GROUP_NAME.get())) {
             return ModItems.SILICON.get();
 
-        } else if (LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
+        } else if (LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
             return ModItems.RUBY.get();
         }
 

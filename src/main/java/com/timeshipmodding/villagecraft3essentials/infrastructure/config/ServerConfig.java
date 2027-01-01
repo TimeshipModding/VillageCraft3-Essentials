@@ -21,17 +21,17 @@ public class ServerConfig {
     public static ModConfigSpec.ConfigValue<String> OASIS_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> SWEDISHFURNITURESTORE_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> LONDON_GROUP_NAME;
-    public static ModConfigSpec.ConfigValue<String> BLACKWATER_GROUP_NAME;
+    public static ModConfigSpec.ConfigValue<String> VANTABLACKDEMONS_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> VILLAGECRAFTCITY_BLACKLISTED_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> OASIS_BLACKLISTED_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> SWEDISHFURNITURESTORE_BLACKLISTED_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> LONDON_BLACKLISTED_GROUP_NAME;
-    public static ModConfigSpec.ConfigValue<String> BLACKWATER_BLACKLISTED_GROUP_NAME;
+    public static ModConfigSpec.ConfigValue<String> VANTABLACKDEMONS_BLACKLISTED_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> VILLAGECRAFTCITY_GOVERNMENT_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> OASIS_GOVERNMENT_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> SWEDISHFURNITURESTORE_GOVERNMENT_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> LONDON_GOVERNMENT_GROUP_NAME;
-    public static ModConfigSpec.ConfigValue<String> BLACKWATER_GOVERNMENT_GROUP_NAME;
+    public static ModConfigSpec.ConfigValue<String> VANTABLACKDEMONS_GOVERNMENT_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> MAYOR_GROUP_NAME;
     public static ModConfigSpec.ConfigValue<String> SHERIFF_NAME;
     public static ModConfigSpec.ConfigValue<String> TREASURER_GROUP_NAME;
@@ -51,12 +51,12 @@ public class ServerConfig {
     public static ModConfigSpec.IntValue OASIS_POINT_MULTIPLIER;
     public static ModConfigSpec.IntValue SWEDISHFURNITURESTORE_POINT_MULTIPLIER;
     public static ModConfigSpec.IntValue LONDON_POINT_MULTIPLIER;
-    public static ModConfigSpec.IntValue BLACKWATER_POINT_MULTIPLIER;
+    public static ModConfigSpec.IntValue VANTABLACKDEMONS_POINT_MULTIPLIER;
     public static ModConfigSpec.IntValue VILLAGECRAFTCITY_COMPLETED_MISSIONS;
     public static ModConfigSpec.IntValue OASIS_COMPLETED_MISSIONS;
     public static ModConfigSpec.IntValue SWEDISHFURNITURESTORE_COMPLETED_MISSIONS;
     public static ModConfigSpec.IntValue LONDON_COMPLETED_MISSIONS;
-    public static ModConfigSpec.IntValue BLACKWATER_COMPLETED_MISSIONS;
+    public static ModConfigSpec.IntValue VANTABLACKDEMONS_COMPLETED_MISSIONS;
     public static final ModConfigSpec SPEC;
 
     static {
@@ -130,8 +130,8 @@ public class ServerConfig {
                 .define("swedishFurnitureStoreGroupName", "minimum-wage-employees");
         LONDON_GROUP_NAME = BUILDER
                 .define("londonGroupName", "engineers");
-        BLACKWATER_GROUP_NAME = BUILDER
-                .define("blackWaterGroupName", "wog");
+        VANTABLACKDEMONS_GROUP_NAME = BUILDER
+                .define("vantablackDemonsGroupName", "demons");
 
         BUILDER.pop();
         BUILDER.push("Town Blacklisted Luckperms Group Names");
@@ -145,8 +145,8 @@ public class ServerConfig {
                 .define("swedishFurnitureStoreBlacklistedGroupName", "swedishfurniturestore-blacklisted");
         LONDON_BLACKLISTED_GROUP_NAME = BUILDER
                 .define("londonBlacklistedGroupName", "london-blacklisted");
-        BLACKWATER_BLACKLISTED_GROUP_NAME = BUILDER
-                .define("blackWaterBlacklistedGroupName", "blackwater-blacklisted");
+        VANTABLACKDEMONS_BLACKLISTED_GROUP_NAME = BUILDER
+                .define("vantablackDemonsBlacklistedGroupName", "vantablackdemons-blacklisted");
 
         BUILDER.pop();
         BUILDER.push("Town Government Luckperms Group Names");
@@ -160,8 +160,8 @@ public class ServerConfig {
                 .define("swedishFurnitureStoreGovernmentGroupName", "it-support-team");
         LONDON_GOVERNMENT_GROUP_NAME = BUILDER
                 .define("londonGovernmentGroupName", "chief-technicians");
-        BLACKWATER_GOVERNMENT_GROUP_NAME = BUILDER
-                .define("blackWaterGovernmentGroupName", "wog-enterprises");
+        VANTABLACKDEMONS_GOVERNMENT_GROUP_NAME = BUILDER
+                .define("vantablackDemonsGovernmentGroupName", "vantablack-metamancers");
 
         BUILDER.pop();
         BUILDER.push("Town Government Role Luckperms Group Names");
@@ -249,9 +249,9 @@ public class ServerConfig {
         LONDON_POINT_MULTIPLIER = BUILDER
                 .comment("The amount London's war score is multiplied by to get London's war points")
                 .defineInRange("londonPointMultiplier", 1, 1, Integer.MAX_VALUE);
-        BLACKWATER_POINT_MULTIPLIER = BUILDER
-                .comment("The amount BlackWater's war score is multiplied by to get BlackWater's war points")
-                .defineInRange("blackWaterPointMultiplier", 1, 1, Integer.MAX_VALUE);
+        VANTABLACKDEMONS_POINT_MULTIPLIER = BUILDER
+                .comment("The amount Vantablack Demons' war score is multiplied by to get Vantablack Demons' war points")
+                .defineInRange("vantablackDemonsPointMultiplier", 1, 1, Integer.MAX_VALUE);
         VILLAGECRAFTCITY_COMPLETED_MISSIONS = BUILDER
                 .comment("Number of missions members of VillageCraft City has completed on the main server. This value is added to VillageCraft City's war points")
                 .defineInRange("villagecraftCityCompletedMissions", 0, 0, Integer.MAX_VALUE);
@@ -264,9 +264,9 @@ public class ServerConfig {
         LONDON_COMPLETED_MISSIONS = BUILDER
                 .comment("Number of missions members of London have completed on the main server. This value is added to London's war points")
                 .defineInRange("londonCompletedMissions", 0, 0, Integer.MAX_VALUE);
-        BLACKWATER_COMPLETED_MISSIONS = BUILDER
-                .comment("Number of missions members of BlackWater have completed on the main server. This value is added to BlackWater's war points")
-                .defineInRange("blackWaterCompletedMissions", 0, 0, Integer.MAX_VALUE);
+        VANTABLACKDEMONS_COMPLETED_MISSIONS = BUILDER
+                .comment("Number of missions members of Vantablack Demons have completed on the main server. This value is added to Vantablack Demons' war points")
+                .defineInRange("vantablackDemonsCompletedMissions", 0, 0, Integer.MAX_VALUE);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

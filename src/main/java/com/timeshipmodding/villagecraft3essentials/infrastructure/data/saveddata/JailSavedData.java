@@ -10,7 +10,7 @@ public class JailSavedData extends SavedData { ;
     private int[] oasisJail = {0, 0, 0, 0, 0};
     private int[] swedishFurnitureStoreJail = {0, 0, 0, 0, 0};
     private int[] londonJail = {0, 0, 0, 0, 0};
-    private int[] blackWaterJail = {0, 0, 0, 0, 0};
+    private int[] vantablackDemonsJail = {0, 0, 0, 0, 0};
 
     public int[] getVillagecraftCityJail() {
         return this.villagecraftCityJail;
@@ -28,8 +28,8 @@ public class JailSavedData extends SavedData { ;
         return this.londonJail;
     }
 
-    public int[] getBlackWaterJail() {
-        return this.blackWaterJail;
+    public int[] getVantablackDemonsJail() {
+        return this.vantablackDemonsJail;
     }
 
     public void setVillagecraftCityJail(int[] jail) {
@@ -52,8 +52,8 @@ public class JailSavedData extends SavedData { ;
         this.setDirty();
     }
 
-    public void setBlackWaterJail(int[] jail) {
-        this.blackWaterJail = jail;
+    public void setVantablackDemonsJail(int[] jail) {
+        this.vantablackDemonsJail = jail;
         this.setDirty();
     }
 
@@ -67,7 +67,7 @@ public class JailSavedData extends SavedData { ;
         data.oasisJail = tag.getIntArray("oasisJail");
         data.swedishFurnitureStoreJail = tag.getIntArray("swedishFurnitureStoreJail");
         data.londonJail = tag.getIntArray("londonJail");
-        data.blackWaterJail = tag.getIntArray("blackWaterJail");
+        data.vantablackDemonsJail = tag.getIntArray("vantablackDemonsJail");
         return data;
     }
 
@@ -77,7 +77,7 @@ public class JailSavedData extends SavedData { ;
         tag.putIntArray("oasisJail", oasisJail);
         tag.putIntArray("swedishFurnitureStoreJail", swedishFurnitureStoreJail);
         tag.putIntArray("londonJail", londonJail);
-        tag.putIntArray("blackWaterJail", blackWaterJail);
+        tag.putIntArray("vantablackDemonsJail", vantablackDemonsJail);
         return tag;
     }
 

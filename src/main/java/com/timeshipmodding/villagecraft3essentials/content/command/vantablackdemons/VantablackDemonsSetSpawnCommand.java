@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -18,9 +18,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 
-public class BlackWaterSetSpawnCommand {
-    public BlackWaterSetSpawnCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("setspawn")
+public class VantablackDemonsSetSpawnCommand {
+    public VantablackDemonsSetSpawnCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("setspawn")
                 .executes(this::execute)));
     }
 
@@ -38,24 +38,24 @@ public class BlackWaterSetSpawnCommand {
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         if (serverLevel.dimension() != Level.OVERWORLD) {
             MutableComponent message = Component.literal("Can only set ").withStyle(ChatFormatting.RED);
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" spawn in the overworld.").withStyle(ChatFormatting.RED));
             context.getSource().sendFailure(message);
             return 0;
 
         } else {
             if (ModList.get().isLoaded("bluemap") && ServerConfig.ENABLE_SETSPAWN_BLUEMAP_MARKER_CREATION.get()) {
-                BlueMapMethods.manageSpawnMarker(playerPos.getX(), playerPos.getY(), playerPos.getZ(), "BlackWater", "blackwater", player);
+                BlueMapMethods.manageSpawnMarker(playerPos.getX(), playerPos.getY(), playerPos.getZ(), "Vantablack Demons", "vantablack-demons", player);
             }
 
-            savedData.setBlackWaterSpawn(spawn);
+            savedData.setVantablackDemonsSpawn(spawn);
             MutableComponent message = Component.literal("Set ");
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" spawn to " + positionString + "!"));
             context.getSource().sendSuccess(() -> message, true);
             return 1;

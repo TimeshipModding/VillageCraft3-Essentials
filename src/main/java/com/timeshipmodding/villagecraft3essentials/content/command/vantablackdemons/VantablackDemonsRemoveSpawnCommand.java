@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -15,9 +15,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
 
-public class BlackWaterRemoveSpawnCommand {
-    public BlackWaterRemoveSpawnCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("removespawn")
+public class VantablackDemonsRemoveSpawnCommand {
+    public VantablackDemonsRemoveSpawnCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("removespawn")
                 .executes(this::execute)));
     }
 
@@ -26,29 +26,29 @@ public class BlackWaterRemoveSpawnCommand {
         MinecraftServer server = context.getSource().getServer();
         assert player != null;
         SpawnSavedData savedData = SpawnSavedData.getData(server);
-        int[] spawn = savedData.getBlackWaterSpawn();
+        int[] spawn = savedData.getVantablackDemonsSpawn();
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         if (spawn[3] != 0 && spawn[4] != 0) {
             int[] spawn1 = {0, 0, 0, 0, 0};
-            savedData.setBlackWaterSpawn(spawn1);
+            savedData.setVantablackDemonsSpawn(spawn1);
 
             if (ModList.get().isLoaded("bluemap") && ServerConfig.ENABLE_SETSPAWN_BLUEMAP_MARKER_CREATION.get()) {
-                BlueMapMethods.removeSpawnMarker("blackwater", player);
+                BlueMapMethods.removeSpawnMarker("vantablackdemons", player);
             }
 
             MutableComponent message = Component.literal("Removed ");
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" spawn."));
             context.getSource().sendSuccess(() -> message, true);
             return 1;
         }
 
-        MutableComponent message = Component.literal("BlackWater's").withStyle(groupStyling);
+        MutableComponent message = Component.literal("Vantablack Demons'").withStyle(groupStyling);
         message.append(Component.literal(" spawn has not been set.").withStyle(ChatFormatting.RED));
         context.getSource().sendFailure(message);
         return 0;

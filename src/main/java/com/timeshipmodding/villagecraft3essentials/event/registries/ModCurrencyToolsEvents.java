@@ -57,7 +57,7 @@ public class ModCurrencyToolsEvents {
             boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
             boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
             boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
-            boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            boolean inVantablackDemons = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
             if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerLeftClickBlock(event, stack);
@@ -71,7 +71,7 @@ public class ModCurrencyToolsEvents {
             } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerLeftClickBlock(event, stack);
 
-            } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+            } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerLeftClickBlock(event, stack);
             }
         }
@@ -90,14 +90,14 @@ public class ModCurrencyToolsEvents {
             boolean inOasis = false;
             boolean inSwedishFurnitureStore = false;
             boolean inLondon = false;
-            boolean inBlackWater = false;
+            boolean inVantablackDemons = false;
 
             if (event.getSide().isServer()) {
                 inVillageCraftCity = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
                 inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
                 inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                 inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
-                inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+                inVantablackDemons = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
 
             else if (event.getSide().isClient()) {
@@ -105,7 +105,7 @@ public class ModCurrencyToolsEvents {
                 inOasis = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.OASIS_GROUP_NAME.get());
                 inSwedishFurnitureStore = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                 inLondon = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.LONDON_GROUP_NAME.get());
-                inBlackWater = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+                inVantablackDemons = LuckpermsTownGroupCache.isInTownGroup(event.getEntity().getUUID(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
 
             if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
@@ -120,7 +120,7 @@ public class ModCurrencyToolsEvents {
             } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerRightClickBlock(event, stack);
 
-            } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+            } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerRightClickBlock(event, stack);
             }
         }
@@ -147,7 +147,7 @@ public class ModCurrencyToolsEvents {
             boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
             boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
             boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
-            boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            boolean inVantablackDemons = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
             if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerRightClickItem(event, stack);
@@ -161,7 +161,7 @@ public class ModCurrencyToolsEvents {
             } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerRightClickItem(event, stack);
 
-            } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+            } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerRightClickItem(event, stack);
             }
         }
@@ -262,7 +262,7 @@ public class ModCurrencyToolsEvents {
             boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
             boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
             boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
-            boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            boolean inVantablackDemons = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
             if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerAttack(event, stack);
@@ -276,7 +276,7 @@ public class ModCurrencyToolsEvents {
             } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerAttack(event, stack);
 
-            } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+            } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                 handleOnPlayerAttack(event, stack);
             }
         }
@@ -302,7 +302,7 @@ public class ModCurrencyToolsEvents {
                     boolean inOasis = LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get());
                     boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(player, ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                     boolean inLondon = LuckpermsMethods.isInGroup(player, ServerConfig.LONDON_GROUP_NAME.get());
-                    boolean inBlackWater = LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get());
+                    boolean inVantablackDemons = LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
                     if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                         handleOnEntityHurt(event, stack, player);
@@ -316,7 +316,7 @@ public class ModCurrencyToolsEvents {
                     } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
                         handleOnEntityHurt(event, stack, player);
 
-                    } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+                    } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                         handleOnEntityHurt(event, stack, player);
                     }
                 }

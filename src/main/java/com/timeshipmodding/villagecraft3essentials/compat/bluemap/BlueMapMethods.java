@@ -80,8 +80,8 @@ public class BlueMapMethods {
         } else if (isPlayerInAreaMarker(player, "london")) {
             return "London";
 
-        } else if (isPlayerInAreaMarker(player, "blackwater")) {
-            return "BlackWater";
+        } else if (isPlayerInAreaMarker(player, "vantablack-demons")) {
+            return "Vantablack Demons";
 
         } else {
             return "The Wild";

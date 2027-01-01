@@ -30,7 +30,7 @@ public class WarScoreResetCommand {
                 .then(
                         Commands.literal("london").executes(this::executeLondon))
                 .then(
-                        Commands.literal("blackwater").executes(this::executeBlackWater))));
+                        Commands.literal("vantablackdemons").executes(this::executeVantablackDemons))));
     }
 
     private int executeAll(CommandContext<CommandSourceStack> context) {
@@ -41,7 +41,7 @@ public class WarScoreResetCommand {
             data.resetOasisWarScore(server.getLevel(ServerLevel.OVERWORLD));
             data.resetSwedishFurnitureStoreWarScore(server.getLevel(ServerLevel.OVERWORLD));
             data.resetLondonWarScore(server.getLevel(ServerLevel.OVERWORLD));
-            data.resetBlackWaterWarScore(server.getLevel(ServerLevel.OVERWORLD));
+            data.resetVantablackDemonsWarScore(server.getLevel(ServerLevel.OVERWORLD));
             MutableComponent message = Component.literal("All towns' war points and score have been reset to 0.");
             context.getSource().sendSuccess(() -> message, false);
             return 1;
@@ -140,18 +140,18 @@ public class WarScoreResetCommand {
         return -1;
     }
 
-    private int executeBlackWater(CommandContext<CommandSourceStack> context) {
+    private int executeVantablackDemons(CommandContext<CommandSourceStack> context) {
         if (ServerConfig.ENABLE_WAR_SYSTEM_FEATURES.get()) {
             MinecraftServer server = context.getSource().getServer();
             WarPointsSavedData data = WarPointsSavedData.getData(server);
             ChatFormatting groupStyling = ChatFormatting.WHITE;
 
             if (ModList.get().isLoaded("luckperms")) {
-                groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+                groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
 
-            data.resetBlackWaterWarScore(server.getLevel(ServerLevel.OVERWORLD));
-            MutableComponent message = Component.literal("BlackWater's").withStyle(groupStyling);
+            data.resetVantablackDemonsWarScore(server.getLevel(ServerLevel.OVERWORLD));
+            MutableComponent message = Component.literal("Vantablack Demons'").withStyle(groupStyling);
             message.append(Component.literal(" war points and score have been reset to 0."));
             context.getSource().sendSuccess(() -> message, false);
             return 1;

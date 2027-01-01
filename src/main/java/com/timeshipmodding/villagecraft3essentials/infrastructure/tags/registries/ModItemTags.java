@@ -21,7 +21,7 @@ public class ModItemTags {
     public static TagKey<Item> OASIS_ROLEPLAY_ITEMS = createTag("oasis_roleplay_items");
     public static TagKey<Item> SWEDISH_FURNITURE_STORE_ROLEPLAY_ITEMS = createTag("swedish_furniture_stores_roleplay_items");
     public static TagKey<Item> LONDON_ROLEPLAY_ITEMS = createTag("london_roleplay_items");
-    public static TagKey<Item> BLACKWATER_ROLEPLAY_ITEMS = createTag("blackwater_roleplay_items");
+    public static TagKey<Item> VANTABLACK_DEMONS_ROLEPLAY_ITEMS = createTag("vantablack_demons_roleplay_items");
 
     private static TagKey<Item> createTag(String name) {
         return ItemTags.create(ResourceLocation.fromNamespaceAndPath(VillageCraft3Essentials.MODID, name));

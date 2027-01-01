@@ -30,14 +30,14 @@ public class WarScoreGetCommand {
             ChatFormatting oasisStyling = ChatFormatting.WHITE;
             ChatFormatting swedishFurnitureStoreStyling = ChatFormatting.WHITE;
             ChatFormatting londonStyling = ChatFormatting.WHITE;
-            ChatFormatting blackWaterStyling = ChatFormatting.WHITE;
+            ChatFormatting vantablackDemonsStyling = ChatFormatting.WHITE;
 
             if (ModList.get().isLoaded("luckperms")) {
                 villageCraftCityStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
                 oasisStyling = LuckpermsMethods.getGroupStyling(ServerConfig.OASIS_GROUP_NAME.get());
                 swedishFurnitureStoreStyling = LuckpermsMethods.getGroupStyling(ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                 londonStyling = LuckpermsMethods.getGroupStyling(ServerConfig.LONDON_GROUP_NAME.get());
-                blackWaterStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+                vantablackDemonsStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
 
             MutableComponent message = Component.literal("VillageCraft City").withStyle(villageCraftCityStyling);
@@ -48,8 +48,8 @@ public class WarScoreGetCommand {
             message.append(Component.literal(" : " + data.getSwedishFurnitureStoreWarScore()));
             message.append(Component.literal("\nLondon").withStyle(londonStyling));
             message.append(Component.literal(" : " + data.getLondonWarScore()));
-            message.append(Component.literal("\nBlackWater").withStyle(blackWaterStyling));
-            message.append(Component.literal(" : " + data.getBlackWaterWarScore()));
+            message.append(Component.literal("\nVantablack Demons").withStyle(vantablackDemonsStyling));
+            message.append(Component.literal(" : " + data.getVantablackDemonsWarScore()));
             context.getSource().sendSuccess(() -> message, false);
             return 1;
         }
@@ -67,14 +67,14 @@ public class WarScoreGetCommand {
             ChatFormatting oasisStyling = ChatFormatting.WHITE;
             ChatFormatting swedishFurnitureStoreStyling = ChatFormatting.WHITE;
             ChatFormatting londonStyling = ChatFormatting.WHITE;
-            ChatFormatting blackWaterStyling = ChatFormatting.WHITE;
+            ChatFormatting vantablackDemonsStyling = ChatFormatting.WHITE;
 
             if (ModList.get().isLoaded("luckperms")) {
                 villageCraftCityStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get());
                 oasisStyling = LuckpermsMethods.getGroupStyling(ServerConfig.OASIS_GROUP_NAME.get());
                 swedishFurnitureStoreStyling = LuckpermsMethods.getGroupStyling(ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                 londonStyling = LuckpermsMethods.getGroupStyling(ServerConfig.LONDON_GROUP_NAME.get());
-                blackWaterStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+                vantablackDemonsStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
 
             MutableComponent message = Component.literal("VillageCraft City").withStyle(villageCraftCityStyling);
@@ -85,8 +85,8 @@ public class WarScoreGetCommand {
             message.append(Component.literal(" : " + data.getSwedishFurnitureStoreWarPoints()));
             message.append(Component.literal("\nLondon").withStyle(londonStyling));
             message.append(Component.literal(" : " + data.getLondonWarPoints()));
-            message.append(Component.literal("\nBlackWater").withStyle(blackWaterStyling));
-            message.append(Component.literal(" : " + data.getBlackWaterWarPoints()));
+            message.append(Component.literal("\nVantablack Demons").withStyle(vantablackDemonsStyling));
+            message.append(Component.literal(" : " + data.getVantablackDemonsWarPoints()));
             context.getSource().sendSuccess(() -> message, false);
             return 1;
         }

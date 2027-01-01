@@ -162,8 +162,8 @@ public class ModClientEvents {
             } else if (LuckpermsTownGroupCache.isInTownGroup(viewer.getUUID(), ServerConfig.LONDON_GROUP_NAME.get())) {
                 disableNameTagRenderingOnLuckpermsGroup(event, ServerConfig.LONDON_GROUP_NAME.get());
 
-            } else if (LuckpermsTownGroupCache.isInTownGroup(viewer.getUUID(), ServerConfig.BLACKWATER_GROUP_NAME.get())) {
-                disableNameTagRenderingOnLuckpermsGroup(event, ServerConfig.BLACKWATER_GROUP_NAME.get());
+            } else if (LuckpermsTownGroupCache.isInTownGroup(viewer.getUUID(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
+                disableNameTagRenderingOnLuckpermsGroup(event, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
         }
     }

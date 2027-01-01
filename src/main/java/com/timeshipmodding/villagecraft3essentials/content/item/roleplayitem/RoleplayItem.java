@@ -30,8 +30,8 @@ public class RoleplayItem extends Item {
             case "london":
                 itemNameColour = ChatFormatting.AQUA;
                 break;
-            case "blackwater":
-                itemNameColour = ChatFormatting.GOLD;
+            case "vantablackdemons":
+                itemNameColour = ChatFormatting.DARK_GRAY;
                 break;
         }
 

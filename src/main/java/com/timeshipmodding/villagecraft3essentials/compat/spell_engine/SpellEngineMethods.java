@@ -19,7 +19,7 @@ public class SpellEngineMethods {
             boolean inOasis = LuckpermsTownGroupCache.isInTownGroup(player.getUUID(), ServerConfig.OASIS_GROUP_NAME.get());
             boolean inSwedishFurnitureStore = LuckpermsTownGroupCache.isInTownGroup(player.getUUID(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
             boolean inLondon = LuckpermsTownGroupCache.isInTownGroup(player.getUUID(), ServerConfig.LONDON_GROUP_NAME.get());
-            boolean inBlackWater = LuckpermsTownGroupCache.isInTownGroup(player.getUUID(), ServerConfig.BLACKWATER_GROUP_NAME.get());
+            boolean inVantablackDemons = LuckpermsTownGroupCache.isInTownGroup(player.getUUID(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
             if (inVillageCraftCity && !stack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                 return handleShouldBlockRightClickCast(player, stack);
@@ -33,7 +33,7 @@ public class SpellEngineMethods {
             } else if (inLondon && !stack.is(ModItemTags.SILICON_CONVERTIBLE_TOOLS)) {
                 return handleShouldBlockRightClickCast(player, stack);
 
-            } else if (inBlackWater && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+            } else if (inVantablackDemons && !stack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                 return handleShouldBlockRightClickCast(player, stack);
             }
         }

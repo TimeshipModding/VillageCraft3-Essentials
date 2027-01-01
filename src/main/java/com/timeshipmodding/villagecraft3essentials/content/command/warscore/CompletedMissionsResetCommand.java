@@ -27,7 +27,7 @@ public class CompletedMissionsResetCommand {
                 .then(
                         Commands.literal("london").executes(this::executeLondon))
                 .then(
-                        Commands.literal("blackwater").executes(this::executeBlackWater)))));
+                        Commands.literal("vantablackdemons").executes(this::executeVantablackDemons)))));
     }
 
     private int executeAll(CommandContext<CommandSourceStack> context) {
@@ -37,7 +37,7 @@ public class CompletedMissionsResetCommand {
         data.resetOasisCompletedMissions();
         data.resetSwedishFurnitureStoreCompletedMissions();
         data.resetLondonCompletedMissions();
-        data.resetBlackWaterCompletedMissions();
+        data.resetVantablackDemonsCompletedMissions();
         MutableComponent message = Component.literal("All towns' completed missions count have been reset to 0.");
         context.getSource().sendSuccess(() -> message, false);
         return 1;
@@ -107,17 +107,17 @@ public class CompletedMissionsResetCommand {
         return 1;
     }
 
-    private int executeBlackWater(CommandContext<CommandSourceStack> context) {
+    private int executeVantablackDemons(CommandContext<CommandSourceStack> context) {
         MinecraftServer server = context.getSource().getServer();
         MissionSavedData data = MissionSavedData.getData(server);
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
-        data.resetBlackWaterCompletedMissions();
-        MutableComponent message = Component.literal("BlackWater's").withStyle(groupStyling);
+        data.resetVantablackDemonsCompletedMissions();
+        MutableComponent message = Component.literal("Vantablack Demons'").withStyle(groupStyling);
         message.append(Component.literal(" completed missions count has been reset to 0."));
         context.getSource().sendSuccess(() -> message, false);
         return 1;

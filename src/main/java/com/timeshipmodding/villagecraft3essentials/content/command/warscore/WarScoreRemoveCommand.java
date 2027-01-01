@@ -35,9 +35,9 @@ public class WarScoreRemoveCommand {
                                 .then(Commands.argument("score", IntegerArgumentType.integer(1, 1000000))
                                         .executes(context -> executeLondon(context, IntegerArgumentType.getInteger(context, "score")))))
                 .then(
-                        Commands.literal("blackWater")
+                        Commands.literal("vantablackdemons")
                         .then(Commands.argument("score", IntegerArgumentType.integer(1, 1000000))
-                        .executes(context -> executeBlackWater(context, IntegerArgumentType.getInteger(context, "score")))))));
+                        .executes(context -> executeVantablackDemons(context, IntegerArgumentType.getInteger(context, "score")))))));
     }
 
     private int executeVillageCraftCity(CommandContext<CommandSourceStack> context, int score) {
@@ -132,19 +132,19 @@ public class WarScoreRemoveCommand {
         return -1;
     }
 
-    private int executeBlackWater(CommandContext<CommandSourceStack> context, int score) {
+    private int executeVantablackDemons(CommandContext<CommandSourceStack> context, int score) {
         if (ServerConfig.ENABLE_WAR_SYSTEM_FEATURES.get()) {
             MinecraftServer server = context.getSource().getServer();
             WarPointsSavedData data = WarPointsSavedData.getData(server);
-            data.removeBlackWaterWarScore(server.getLevel(ServerLevel.OVERWORLD), score);
+            data.removeVantablackDemonsWarScore(server.getLevel(ServerLevel.OVERWORLD), score);
             ChatFormatting groupStyling = ChatFormatting.WHITE;
 
             if (ModList.get().isLoaded("luckperms")) {
-                groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+                groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
             }
 
             MutableComponent message = Component.literal("Removed " + score + " from ");
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" score."));
             context.getSource().sendSuccess(() -> message, false);
             return 1;

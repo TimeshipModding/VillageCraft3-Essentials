@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -26,9 +26,9 @@ import net.neoforged.fml.ModList;
 import java.util.Collection;
 import java.util.Objects;
 
-public class BlackWaterJailCommand {
-    public BlackWaterJailCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("jail")
+public class VantablackDemonsJailCommand {
+    public VantablackDemonsJailCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("jail")
                 .then(
                         Commands.argument("targets", EntityArgument.players())
                                 .executes(p_137810_ -> execute(p_137810_, EntityArgument.getPlayers(p_137810_, "targets")))
@@ -41,11 +41,11 @@ public class BlackWaterJailCommand {
         MinecraftServer server = context.getSource().getServer();
         ServerLevel serverlevel = server.getLevel(ServerLevel.OVERWORLD);
         JailSavedData savedData = JailSavedData.getData(server);
-        int[] jail = savedData.getBlackWaterJail();
+        int[] jail = savedData.getVantablackDemonsJail();
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         if (jail[3] != 0 && jail[4] != 0 && serverlevel != null) {
@@ -74,12 +74,12 @@ public class BlackWaterJailCommand {
                 BlockPos playerPos = player.blockPosition();
                 player.setRespawnPosition(ServerLevel.OVERWORLD, playerPos, player.getYRot(), true, false);
                 MutableComponent message = Component.literal("You have been arrested and teleported to ");
-                message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
                 message.append(Component.literal(" jail!"));
                 player.sendSystemMessage(message, false);
                 Component jailerPlayerUsername = Objects.requireNonNull(context.getSource().getPlayer().getDisplayName());
-                player.setData(ModDataAttachments.JAIL_COMMAND_DATA, new JailAndPardonCommandData(jailerPlayerUsername.getString(), Component.literal("BlackWater's").withStyle(groupStyling), ServerConfig.JAIL_RELEASE_TIME.get() * 20, ServerConfig.JAIL_COMMAND_COOLDOWN.get() * 20));
-                VillageCraft3Essentials.LOGGER.info("[{}: Arrested {} and teleported them to BlackWater's jail at {}, {}, {}]", context.getSource().getTextName(), targetPlayerUsername.getString(), jail[0], jail[1], jail[2]);
+                player.setData(ModDataAttachments.JAIL_COMMAND_DATA, new JailAndPardonCommandData(jailerPlayerUsername.getString(), Component.literal("Vantablack Demons'").withStyle(groupStyling), ServerConfig.JAIL_RELEASE_TIME.get() * 20, ServerConfig.JAIL_COMMAND_COOLDOWN.get() * 20));
+                VillageCraft3Essentials.LOGGER.info("[{}: Arrested {} and teleported them to Vantablack Demons' jail at {}, {}, {}]", context.getSource().getTextName(), targetPlayerUsername.getString(), jail[0], jail[1], jail[2]);
 
                 if (ModList.get().isLoaded("luckperms")) {
                     LuckpermsMethods.addGroup(player, ServerConfig.JAILED_GROUP_NAME.get());
@@ -93,14 +93,14 @@ public class BlackWaterJailCommand {
             MutableComponent message = Component.literal("You have arrested and teleported ");
             message.append(targetPlayerUsername);
             message.append(Component.literal(" to "));
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons's").withStyle(groupStyling));
             message.append(Component.literal(" jail!"));
             context.getSource().sendSuccess(() -> message, false);
             return 1;
 
         } else {
             MutableComponent message = Component.literal("No ").withStyle(ChatFormatting.RED);
-            message.append(Component.literal("BlackWater").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" jail position has been set.").withStyle(ChatFormatting.RED));
             context.getSource().sendFailure(message);
             return -1;

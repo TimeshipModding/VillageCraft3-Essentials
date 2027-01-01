@@ -181,8 +181,8 @@ public class LuckpermsMethods {
                 teamName = "064_" + ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get();
             }
 
-        } else if (isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
-            if (isInGroup(player, ServerConfig.BLACKWATER_GOVERNMENT_GROUP_NAME.get())) {
+        } else if (isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
+            if (isInGroup(player, ServerConfig.VANTABLACKDEMONS_GOVERNMENT_GROUP_NAME.get())) {
                 if (isInGroup(player, ServerConfig.MAYOR_GROUP_NAME.get())) {
                     teamName = "051_" + ServerConfig.MAYOR_GROUP_NAME.get();
 
@@ -194,7 +194,7 @@ public class LuckpermsMethods {
                 }
 
             } else {
-                teamName = "065_" + ServerConfig.BLACKWATER_GROUP_NAME.get();
+                teamName = "065_" + ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get();
             }
         }
 

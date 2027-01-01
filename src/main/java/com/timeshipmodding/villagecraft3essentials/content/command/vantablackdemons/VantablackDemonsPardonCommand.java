@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
@@ -24,9 +24,9 @@ import net.neoforged.fml.ModList;
 import java.util.Collection;
 import java.util.Objects;
 
-public class BlackWaterPardonCommand {
-    public BlackWaterPardonCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("pardon")
+public class VantablackDemonsPardonCommand {
+    public VantablackDemonsPardonCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("pardon")
                 .then(
                         Commands.argument("targets", EntityArgument.players())
                                 .executes(p_137810_ -> execute(p_137810_, EntityArgument.getPlayers(p_137810_, "targets")))
@@ -39,13 +39,13 @@ public class BlackWaterPardonCommand {
         MinecraftServer server = context.getSource().getServer();
         ServerLevel serverlevel = server.getLevel(ServerLevel.OVERWORLD);
         SpawnSavedData savedData = SpawnSavedData.getData(server);
-        int[] spawn = savedData.getBlackWaterSpawn();
+        int[] spawn = savedData.getVantablackDemonsSpawn();
         ChatFormatting groupStyling = ChatFormatting.WHITE;
         MutableComponent targetPlayerMessage;
         BlockPos blockpos = serverlevel.getSharedSpawnPos();
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
 
         for (ServerPlayer player : targets) {
@@ -74,16 +74,16 @@ public class BlackWaterPardonCommand {
             for (ServerPlayer player : targets) {
                 player.teleportTo(serverlevel, spawn[0] + 0.5, spawn[1], spawn[2] + 0.5, spawn[3], spawn[4]);
                 MutableComponent message = Component.literal("You have been pardoned from jail and teleported to ");
-                message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
                 message.append(Component.literal(" spawn!"));
                 player.sendSystemMessage(message, false);
-                VillageCraft3Essentials.LOGGER.info("[{}: Pardoned {} and teleported them to BlackWater's spawn at {}, {}, {}]", context.getSource().getTextName(), targetPlayerUsername.getString(), spawn[0], spawn[1], spawn[2]);
+                VillageCraft3Essentials.LOGGER.info("[{}: Pardoned {} and teleported them to Vantablack Demons' spawn at {}, {}, {}]", context.getSource().getTextName(), targetPlayerUsername.getString(), spawn[0], spawn[1], spawn[2]);
             }
 
             MutableComponent message = Component.literal("You have pardoned ");
             message.append(targetPlayerUsername);
             message.append(Component.literal(" from jail and teleported them to "));
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" spawn!"));
             context.getSource().sendSuccess(() -> message, false);
 
@@ -104,7 +104,7 @@ public class BlackWaterPardonCommand {
             message.append(Component.literal(" from jail and teleported them to "));
             message.append(Component.literal("World Spawn").withStyle(ChatFormatting.GREEN));
             message.append(Component.literal(" due to "));
-            message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+            message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
             message.append(Component.literal(" unset spawn position."));
             context.getSource().sendSuccess(() -> message, false);
         }

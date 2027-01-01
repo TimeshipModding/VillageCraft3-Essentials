@@ -10,7 +10,7 @@ public class SpawnSavedData extends SavedData {
     private int[] oasisSpawn = {0, 0, 0, 0, 0};
     private int[] swedishFurnitureStoreSpawn = {0, 0, 0, 0, 0};
     private int[] londonSpawn = {0, 0, 0, 0, 0};
-    private int[] blackWaterSpawn = {0, 0, 0, 0, 0};
+    private int[] vantablackDemonsSpawn = {0, 0, 0, 0, 0};
 
     public int[] getVillagecraftCitySpawn() {
         return this.villagecraftCitySpawn;
@@ -28,8 +28,8 @@ public class SpawnSavedData extends SavedData {
         return this.londonSpawn;
     }
 
-    public int[] getBlackWaterSpawn() {
-        return this.blackWaterSpawn;
+    public int[] getVantablackDemonsSpawn() {
+        return this.vantablackDemonsSpawn;
     }
 
     public void setVillagecraftCitySpawn(int[] spawn) {
@@ -52,8 +52,8 @@ public class SpawnSavedData extends SavedData {
         this.setDirty();
     }
 
-    public void setBlackWaterSpawn(int[] spawn) {
-        this.blackWaterSpawn = spawn;
+    public void setVantablackDemonsSpawn(int[] spawn) {
+        this.vantablackDemonsSpawn = spawn;
         this.setDirty();
     }
 
@@ -67,7 +67,7 @@ public class SpawnSavedData extends SavedData {
         data.oasisSpawn = tag.getIntArray("oasisSpawn");
         data.swedishFurnitureStoreSpawn = tag.getIntArray("swedishFurnitureStoreSpawn");
         data.londonSpawn = tag.getIntArray("londonSpawn");
-        data.blackWaterSpawn = tag.getIntArray("blackWaterSpawn");
+        data.vantablackDemonsSpawn = tag.getIntArray("vantablackDemonsSpawn");
         return data;
     }
 
@@ -76,8 +76,8 @@ public class SpawnSavedData extends SavedData {
         tag.putIntArray("villagecraftCitySpawn", villagecraftCitySpawn);
         tag.putIntArray("oasisSpawn", oasisSpawn);
         tag.putIntArray("swedishFurnitureStoreSpawn", swedishFurnitureStoreSpawn);
-        tag.putIntArray("londanSpawn", londonSpawn);
-        tag.putIntArray("blackWaterSpawn", blackWaterSpawn);
+        tag.putIntArray("londonSpawn", londonSpawn);
+        tag.putIntArray("vantablackDemonsSpawn", vantablackDemonsSpawn);
         return tag;
     }
 

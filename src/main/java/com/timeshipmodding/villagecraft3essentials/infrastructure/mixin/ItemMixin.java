@@ -33,7 +33,7 @@ public abstract class ItemMixin {
                 boolean inOasis = LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get());
                 boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(player, ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
                 boolean inLondon = LuckpermsMethods.isInGroup(player, ServerConfig.LONDON_GROUP_NAME.get());
-                boolean inBlackWater = LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get());
+                boolean inVantablackDemons = LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
 
                 if (inVillageCraftCity && equippedStack == stack  && !equippedStack.is(ModItemTags.DIAMOND_CONVERTIBLE_TOOLS)) {
                     player.displayClientMessage(Component.translatable("actionbar.villagecraft3essentials.armor_conversation_hint"), true);
@@ -55,7 +55,7 @@ public abstract class ItemMixin {
                     player.setItemSlot(armorItem.getType().getSlot(), ItemStack.EMPTY);
                     player.drop(stack, true);
 
-                } else if (inBlackWater && equippedStack == stack && !equippedStack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
+                } else if (inVantablackDemons && equippedStack == stack && !equippedStack.is(ModItemTags.RUBY_CONVERTIBLE_TOOLS)) {
                     player.displayClientMessage(Component.translatable("actionbar.villagecraft3essentials.armor_conversation_hint"), true);
                     player.setItemSlot(armorItem.getType().getSlot(), ItemStack.EMPTY);
                     player.drop(stack, true);

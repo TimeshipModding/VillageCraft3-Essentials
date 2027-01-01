@@ -31,8 +31,8 @@ public class RoleplayBlockItem extends BlockItem {
             case "london":
                 itemNameColour = ChatFormatting.AQUA;
                 break;
-            case "blackwater":
-                itemNameColour = ChatFormatting.GOLD;
+            case "vantablackdemons":
+                itemNameColour = ChatFormatting.DARK_GRAY;
                 break;
         }
 

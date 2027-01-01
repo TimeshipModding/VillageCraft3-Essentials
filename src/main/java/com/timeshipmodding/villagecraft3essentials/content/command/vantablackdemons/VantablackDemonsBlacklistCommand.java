@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
@@ -17,9 +17,9 @@ import net.neoforged.fml.ModList;
 import java.util.Collection;
 import java.util.Objects;
 
-public class BlackWaterBlacklistCommand {
-    public BlackWaterBlacklistCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("blacklist")
+public class VantablackDemonsBlacklistCommand {
+    public VantablackDemonsBlacklistCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("blacklist")
                 .then(
                         Commands.argument("targets", EntityArgument.players())
                                 .executes(p_137810_ -> execute(p_137810_, EntityArgument.getPlayers(p_137810_, "targets"), false))
@@ -35,21 +35,21 @@ public class BlackWaterBlacklistCommand {
         ChatFormatting groupStyling = ChatFormatting.WHITE;
 
         if (ModList.get().isLoaded("luckperms")) {
-            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.BLACKWATER_GROUP_NAME.get());
+            groupStyling = LuckpermsMethods.getGroupStyling(ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
         }
         
         for (ServerPlayer player : targets) {
             if (!hideMessage) {
                 MutableComponent message = Component.literal("You have been blacklisted from ");
-                message.append(Component.literal("BlackWater").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
                 message.append(Component.literal(" and can no longer teleport to "));
-                message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+                message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
                 message.append(Component.literal(" spawn!"));
                 player.sendSystemMessage(message, false);
             }
 
             if (ModList.get().isLoaded("luckperms")) {
-                LuckpermsMethods.addGroup(player, ServerConfig.BLACKWATER_BLACKLISTED_GROUP_NAME.get());
+                LuckpermsMethods.addGroup(player, ServerConfig.VANTABLACKDEMONS_BLACKLISTED_GROUP_NAME.get());
             }
 
             targetPlayerUsername = Objects.requireNonNull(player.getDisplayName());
@@ -58,9 +58,9 @@ public class BlackWaterBlacklistCommand {
         MutableComponent message = Component.literal("You have blacklisted ");
         message.append(targetPlayerUsername);
         message.append(Component.literal(" from "));
-        message.append(Component.literal("BlackWater").withStyle(groupStyling));
+        message.append(Component.literal("Vantablack Demons").withStyle(groupStyling));
         message.append(Component.literal(" and they can no longer teleport to "));
-        message.append(Component.literal("BlackWater's").withStyle(groupStyling));
+        message.append(Component.literal("Vantablack Demons'").withStyle(groupStyling));
         message.append(Component.literal(" spawn!"));
         context.getSource().sendSuccess(() -> message, false);
         return 1;

@@ -10,7 +10,7 @@ import com.timeshipmodding.villagecraft3essentials.content.command.DiscordLinkPl
 import com.timeshipmodding.villagecraft3essentials.content.block.registries.ModBlocks;
 import com.timeshipmodding.villagecraft3essentials.content.command.RefreshLuckpermsTownGroupsCommand;
 import com.timeshipmodding.villagecraft3essentials.content.command.SpawnCommand;
-import com.timeshipmodding.villagecraft3essentials.content.command.blackwater.*;
+import com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons.*;
 import com.timeshipmodding.villagecraft3essentials.content.command.swedishfurniturestore.*;
 import com.timeshipmodding.villagecraft3essentials.content.command.london.*;
 import com.timeshipmodding.villagecraft3essentials.content.command.oasis.*;
@@ -125,17 +125,17 @@ public class ModEvents {
         new LondonSetSpawnCommand(event.getDispatcher());
         new LondonSpawnCommand(event.getDispatcher());
         new LondonWhitelistCommand(event.getDispatcher());
-        new BlackWaterBlacklistCommand(event.getDispatcher());
-        new BlackWaterGetRoleplayItemCommand(event.getDispatcher(), event.getBuildContext());
-        new BlackWaterJailCommand(event.getDispatcher());
-        new BlackWaterKickCommand(event.getDispatcher());
-        new BlackWaterPardonCommand(event.getDispatcher());
-        new BlackWaterRemoveJailCommand(event.getDispatcher());
-        new BlackWaterRemoveSpawnCommand(event.getDispatcher());
-        new BlackWaterSetJailCommand(event.getDispatcher());
-        new BlackWaterSetSpawnCommand(event.getDispatcher());
-        new BlackWaterSpawnCommand(event.getDispatcher());
-        new BlackWaterWhitelistCommand(event.getDispatcher());
+        new VantablackDemonsBlacklistCommand(event.getDispatcher());
+        new VantablackDemonsGetRoleplayItemCommand(event.getDispatcher(), event.getBuildContext());
+        new VantablackDemonsJailCommand(event.getDispatcher());
+        new VantablackDemonsKickCommand(event.getDispatcher());
+        new VantablackDemonsPardonCommand(event.getDispatcher());
+        new VantablackDemonsRemoveJailCommand(event.getDispatcher());
+        new VantablackDemonsRemoveSpawnCommand(event.getDispatcher());
+        new VantablackDemonsSetJailCommand(event.getDispatcher());
+        new VantablackDemonsSetSpawnCommand(event.getDispatcher());
+        new VantablackDemonsSpawnCommand(event.getDispatcher());
+        new VantablackDemonsWhitelistCommand(event.getDispatcher());
         new SpawnCommand(event.getDispatcher());
         new TpacceptCommand(event.getDispatcher());
         new TpaCommand(event.getDispatcher());
@@ -333,8 +333,8 @@ public class ModEvents {
                     } else if (jailCommandData.townComponent().contains(Component.literal("London's"))) {
                         spawn = savedData.getLondonSpawn();
 
-                    } else if (jailCommandData.townComponent().contains(Component.literal("BlackWater's"))) {
-                        spawn = savedData.getBlackWaterSpawn();
+                    } else if (jailCommandData.townComponent().contains(Component.literal("Vantablack Demons'"))) {
+                        spawn = savedData.getVantablackDemonsSpawn();
                     }
 
                     if (ModList.get().isLoaded("luckperms")) {
@@ -430,12 +430,12 @@ public class ModEvents {
                         }
                     }
 
-                } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.BLACKWATER_GROUP_NAME.get())) {
-                    savedData.addBlackWaterWarScore((ServerLevel) event.getLevel(), 1);
+                } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
+                    savedData.addVantablackDemonsWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
                         if (LuckpermsMethods.isInGroup(player, ServerConfig.VILLAGECRAFTCITY_GROUP_NAME.get())) {
-                            player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by BlackWater.").withStyle(ChatFormatting.RED));
+                            player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by Vantablack Demons.").withStyle(ChatFormatting.RED));
                         }
                     }
                 }
@@ -468,12 +468,12 @@ public class ModEvents {
                         }
                     }
 
-                } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.BLACKWATER_GROUP_NAME.get())) {
-                    savedData.addBlackWaterWarScore((ServerLevel) event.getLevel(), 1);
+                } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
+                    savedData.addVantablackDemonsWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
                         if (LuckpermsMethods.isInGroup(player, ServerConfig.OASIS_GROUP_NAME.get())) {
-                            player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by BlackWater.").withStyle(ChatFormatting.RED));
+                            player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by Vantablack Demons.").withStyle(ChatFormatting.RED));
                         }
                     }
                 }
@@ -506,12 +506,12 @@ public class ModEvents {
                         }
                     }
 
-                } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.BLACKWATER_GROUP_NAME.get())) {
-                    savedData.addBlackWaterWarScore((ServerLevel) event.getLevel(), 1);
+                } else if (LuckpermsMethods.isInGroup(event.getPlayer(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
+                    savedData.addVantablackDemonsWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
                         if (LuckpermsMethods.isInGroup(player, ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get())) {
-                            player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by BlackWater.").withStyle(ChatFormatting.RED));
+                            player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by Vantablack Demons.").withStyle(ChatFormatting.RED));
                         }
                     }
                 }
@@ -521,7 +521,7 @@ public class ModEvents {
                     savedData.addVillagecraftCityWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
-                        if (LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
+                        if (LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
                             player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by VillageCraft City.").withStyle(ChatFormatting.RED));
                         }
                     }
@@ -530,7 +530,7 @@ public class ModEvents {
                     savedData.addOasisWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
-                        if (LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
+                        if (LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
                             player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by Oasis.").withStyle(ChatFormatting.RED));
                         }
                     }
@@ -539,7 +539,7 @@ public class ModEvents {
                     savedData.addSwedishFurnitureStoreWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
-                        if (LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
+                        if (LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
                             player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by Swedish Furniture Store.").withStyle(ChatFormatting.RED));
                         }
                     }
@@ -548,7 +548,7 @@ public class ModEvents {
                     savedData.addLondonWarScore((ServerLevel) event.getLevel(), 1);
 
                     for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
-                        if (LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
+                        if (LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
                             player.sendSystemMessage(Component.literal("Core at [" + event.getPos().toShortString() + "] is destroyed by London.").withStyle(ChatFormatting.RED));
                         }
                     }
@@ -606,7 +606,7 @@ public class ModEvents {
 
                     } else if (task.state().getBlock() == ModBlocks.RUBY_CORE.get()) {
                         for (ServerPlayer player : ((ServerLevel) event.getLevel()).getServer().getPlayerList().getPlayers()) {
-                            if (LuckpermsMethods.isInGroup(player, ServerConfig.BLACKWATER_GROUP_NAME.get())) {
+                            if (LuckpermsMethods.isInGroup(player, ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get())) {
                                 player.sendSystemMessage(Component.literal("Core at [" + task.pos() + "] has respawned!").withStyle(ChatFormatting.GREEN));
                             }
                         }
@@ -678,8 +678,8 @@ public class ModEvents {
             boolean inOasis = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.OASIS_GROUP_NAME.get());
             boolean inSwedishFurnitureStore = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.SWEDISHFURNITURESTORE_GROUP_NAME.get());
             boolean inLondon = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.LONDON_GROUP_NAME.get());
-            boolean inBlackWater = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.BLACKWATER_GROUP_NAME.get());
-            PacketDistributor.sendToAllPlayers(new LuckpermsTownGroupPacket(event.getEntity().getUUID(), inVillageCraftCity, inOasis, inSwedishFurnitureStore, inLondon, inBlackWater));
+            boolean inVantablackDemons = LuckpermsMethods.isInGroup(event.getEntity(), ServerConfig.VANTABLACKDEMONS_GROUP_NAME.get());
+            PacketDistributor.sendToAllPlayers(new LuckpermsTownGroupPacket(event.getEntity().getUUID(), inVillageCraftCity, inOasis, inSwedishFurnitureStore, inLondon, inVantablackDemons));
         }
     }
 

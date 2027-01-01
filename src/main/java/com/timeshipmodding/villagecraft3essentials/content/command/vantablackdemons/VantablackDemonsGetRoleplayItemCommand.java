@@ -1,4 +1,4 @@
-package com.timeshipmodding.villagecraft3essentials.content.command.blackwater;
+package com.timeshipmodding.villagecraft3essentials.content.command.vantablackdemons;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -20,13 +20,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 
-public class BlackWaterGetRoleplayItemCommand {
-    public BlackWaterGetRoleplayItemCommand(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
-        dispatcher.register(Commands.literal("blackwater").then(Commands.literal("getroleplayitem")
+public class VantablackDemonsGetRoleplayItemCommand {
+    public VantablackDemonsGetRoleplayItemCommand(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
+        dispatcher.register(Commands.literal("vantablackdemons").then(Commands.literal("getroleplayitem")
                 .then(
                         Commands.argument("item", ItemArgument.item(context))
                                 .suggests((cmdContext, builder) -> {
-                                    var tagOptional = BuiltInRegistries.ITEM.getTag(ModItemTags.BLACKWATER_ROLEPLAY_ITEMS);
+                                    var tagOptional = BuiltInRegistries.ITEM.getTag(ModItemTags.VANTABLACK_DEMONS_ROLEPLAY_ITEMS);
 
                                     return tagOptional.map(holders -> SharedSuggestionProvider.suggestResource(
                                             holders.stream()
