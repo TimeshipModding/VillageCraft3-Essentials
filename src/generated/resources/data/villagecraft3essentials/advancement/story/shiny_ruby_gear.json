@@ -1,0 +1,66 @@
+{
+  "parent": "villagecraft3essentials:story/mine_ruby",
+  "criteria": {
+    "ruby_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:ruby_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ruby_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:ruby_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ruby_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:ruby_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ruby_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:ruby_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_ruby_gear.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:ruby_chestplate"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_ruby_gear.title"
+    }
+  },
+  "requirements": [
+    [
+      "ruby_helmet",
+      "ruby_chestplate",
+      "ruby_leggings",
+      "ruby_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

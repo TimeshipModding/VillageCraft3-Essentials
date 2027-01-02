@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/iron_tools",
+  "criteria": {
+    "amber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:amber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.mine_amber.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:amber"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.mine_amber.title"
+    }
+  },
+  "requirements": [
+    [
+      "amber"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

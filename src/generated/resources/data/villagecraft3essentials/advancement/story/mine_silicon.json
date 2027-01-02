@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/iron_tools",
+  "criteria": {
+    "silicon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:silicon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.mine_silicon.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:silicon"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.mine_silicon.title"
+    }
+  },
+  "requirements": [
+    [
+      "silicon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

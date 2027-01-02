@@ -1,0 +1,66 @@
+{
+  "parent": "villagecraft3essentials:story/mine_silicon",
+  "criteria": {
+    "silicon_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:silicon_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "silicon_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:silicon_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "silicon_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:silicon_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "silicon_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:silicon_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_silicon_gear.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:silicon_chestplate"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_silicon_gear.title"
+    }
+  },
+  "requirements": [
+    [
+      "silicon_helmet",
+      "silicon_chestplate",
+      "silicon_leggings",
+      "silicon_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

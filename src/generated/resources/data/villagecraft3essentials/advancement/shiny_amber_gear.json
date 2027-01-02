@@ -1,0 +1,66 @@
+{
+  "parent": "villagecraft3essentials:story/mine_amber",
+  "criteria": {
+    "amber_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:amber_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amber_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:amber_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amber_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:amber_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amber_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:amber_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_amber_gear.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:amber_chestplate"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_amber_gear.title"
+    }
+  },
+  "requirements": [
+    [
+      "amber_helmet",
+      "amber_chestplate",
+      "amber_leggings",
+      "amber_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

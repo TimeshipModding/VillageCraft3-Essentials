@@ -1,0 +1,66 @@
+{
+  "parent": "villagecraft3essentials:story/mine_jade",
+  "criteria": {
+    "jade_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:jade_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jade_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:jade_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jade_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:jade_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "jade_leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:jade_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_jade_gear.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:jade_chestplate"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.shiny_jade_gear.title"
+    }
+  },
+  "requirements": [
+    [
+      "jade_helmet",
+      "jade_chestplate",
+      "jade_leggings",
+      "jade_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

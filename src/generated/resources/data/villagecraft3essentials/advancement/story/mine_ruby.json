@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/iron_tools",
+  "criteria": {
+    "ruby": {
+      "conditions": {
+        "items": [
+          {
+            "items": "villagecraft3essentials:ruby"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.villagecraft3essentials.story.mine_ruby.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "villagecraft3essentials:ruby"
+    },
+    "title": {
+      "translate": "advancements.villagecraft3essentials.story.mine_ruby.title"
+    }
+  },
+  "requirements": [
+    [
+      "ruby"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
